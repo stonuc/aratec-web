@@ -376,7 +376,7 @@ function Section({
 function SectionLabel({ number, label }: { number: string; label: string }) {
   return (
     <div className="flex items-center gap-4 mb-5">
-      <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
+      <span className="font-condensed text-xs font-bold uppercase tracking-[0.24em] text-gold/70">
         {number} — {label}
       </span>
       <div className="flex-1 h-px bg-[var(--border)]" />
@@ -604,7 +604,7 @@ function LandingPage() {
                 className="group bg-[var(--bg)] p-7 relative overflow-hidden cursor-default transition-colors duration-300"
               >
                 {/* Sequence number */}
-                <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-[var(--fg-faint)] uppercase block mb-5">
+                <span className="font-condensed text-sm font-bold tracking-[0.24em] text-[var(--fg-faint)] uppercase block mb-5">
                   {String(i + 1).padStart(2, '0')}
                 </span>
 
@@ -615,10 +615,10 @@ function LandingPage() {
                   className="text-[var(--fg-muted)] group-hover:text-gold mb-5 transition-colors duration-300"
                 />
 
-                <h3 className="text-[var(--fg)] text-sm font-semibold mb-2 leading-snug group-hover:text-white transition-colors duration-300">
+                <h3 className="text-[var(--fg)] text-base font-semibold mb-2 leading-snug group-hover:text-white transition-colors duration-300">
                   {title}
                 </h3>
-                <p className="text-[var(--fg-muted)] text-xs leading-relaxed group-hover:text-white/50 transition-colors duration-300">{desc}</p>
+                <p className="text-[var(--fg-muted)] text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">{desc}</p>
 
                 {/* Gold reveal bar on hover */}
                 <div className="absolute bottom-0 left-0 right-0 h-px bg-gold origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out" />
