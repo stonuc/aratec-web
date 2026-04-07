@@ -64,7 +64,7 @@ function NotFoundPage() {
           <div className="w-12 h-px bg-[var(--border-strong)]" />
         </div>
 
-        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[0.92] tracking-tight mb-6">
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[1.3] tracking-tight mb-6">
           Page Not Found.
         </h1>
 
@@ -105,7 +105,7 @@ function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
           </span>
         </div>
 
-        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[0.92] tracking-tight mb-6">
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[1.3] tracking-tight mb-6">
           Something Went Wrong.
         </h1>
 

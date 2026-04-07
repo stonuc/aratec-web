@@ -116,7 +116,7 @@ function PrivacyPage() {
               </span>
               <div className="w-12 h-px bg-[var(--border-strong)]" />
             </div>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-4">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight mb-4">
               Privacy Policy
             </h1>
             <p className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-muted)]">

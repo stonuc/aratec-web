@@ -587,7 +587,7 @@ function LandingPage() {
         <div className="page-wrap">
           <motion.div variants={fadeUp}>
             <SectionLabel number="01" label="Services" />
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-14">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight mb-14">
               Everything in
               <br />
               <span className="dark:text-[var(--fg-faint)]">One App.</span>
@@ -641,10 +641,10 @@ function LandingPage() {
               </span>
               <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight mb-14" style={{ color: 'var(--accent-fg)' }}>
+            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[1.3] tracking-tight mb-14" style={{ color: 'var(--accent-fg)' }}>
               Built for Nigeria,
               <br />
-              <span style={{ color: 'var(--accent-faint)' }}>Trusted by Nigerians.</span>
+              <span style={{ color: 'var(--fg-faint)' }}>Trusted by Nigerians.</span>
             </h2>
           </motion.div>
 
@@ -695,7 +695,7 @@ function LandingPage() {
             {/* Left: statement */}
             <motion.div variants={fadeUp} className="lg:max-w-72.5 shrink-0">
               <SectionLabel number="03" label="Stay in the Loop" />
-              <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[0.92] tracking-tight mb-5">
+              <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[1.3] tracking-tight mb-5">
                 Be First
                 <br />
                 <span className="dark:text-[var(--fg-faint)] text-[var(--accent-faint)]">To Know.</span>

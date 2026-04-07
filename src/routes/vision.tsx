@@ -233,7 +233,7 @@ function VisionPage() {
               </span>
               <div className="flex-1 h-px bg-[var(--border)]" />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight">
               What We
               <br />
               <span className="text-[var(--fg-faint)]">Stand For.</span>
@@ -289,7 +289,7 @@ function VisionPage() {
               <p className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70 mb-4">
                 Ready to experience it?
               </p>
-              <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
+              <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[1.3] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
                 One App.
                 <br />
                 <span style={{ color: 'var(--accent-faint)' }}>Every Bill.</span>

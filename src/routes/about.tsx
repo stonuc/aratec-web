@@ -108,7 +108,7 @@ function AboutPage() {
 
           <motion.h1
             initial="hidden" animate="visible" variants={fadeUp} custom={0.08}
-            className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl leading-[0.92] tracking-tight mb-7 max-w-3xl"
+            className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl leading-[1.3] tracking-tight mb-7 max-w-3xl"
             style={{ color: 'var(--hero-fg)' }}
           >
             Built for Nigeria,
@@ -228,7 +228,7 @@ function AboutPage() {
               </span>
               <div className="flex-1 h-px bg-[var(--border)]" />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight">
               What We Offer
               <br />
               <span className="text-[var(--fg-faint)]">Right Now.</span>
@@ -282,7 +282,7 @@ function AboutPage() {
               </span>
               <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
+            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[1.3] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
               Enterprise Grade,
               <br />
               <span style={{ color: 'var(--accent-faint)' }}>From Day One.</span>
@@ -331,7 +331,7 @@ function AboutPage() {
               <p className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70 mb-4">
                 Ready to start?
               </p>
-              <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
+              <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight">
                 Pay Your Way,
                 <br />
                 <span className="text-[var(--fg-faint)]">With No Delay.</span>
