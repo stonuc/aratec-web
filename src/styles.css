@@ -193,3 +193,15 @@ a {
 .splash-dot {
   animation: splash-dot-pulse 1.1s ease-in-out infinite;
 }
+
+/* ── CSS splash overlay (shows on every hard-reload) ────────────────────── */
+
+@keyframes splash-exit {
+  0%, 68% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+.splash-screen {
+  animation: splash-exit 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}

@@ -234,6 +234,34 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body className="font-sans antialiased bg-[var(--bg)] text-[var(--fg)]">
+        {/* CSS-only splash — server-rendered, fades out via CSS animation, never blocks interaction */}
+        <div
+          className="splash-screen fixed inset-0 z-[200] flex flex-col items-center justify-center gap-8"
+          style={{ backgroundColor: 'var(--bg)' }}
+          aria-hidden="true"
+        >
+          <img
+            src="/aratec%20logo2.png"
+            alt=""
+            className="h-14 w-auto rounded-xl"
+            style={{ opacity: 0.88 }}
+          />
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            {[0, 0.2, 0.4].map((delay, i) => (
+              <div
+                key={i}
+                className="w-1.5 h-1.5 rounded-full bg-gold splash-dot"
+                style={{ animationDelay: `${delay}s` }}
+              />
+            ))}
+          </div>
+          <p
+            className="font-condensed font-bold uppercase"
+            style={{ fontSize: '0.55rem', letterSpacing: '0.26em', color: 'var(--fg-muted)' }}
+          >
+            Pay Your Way With No Delay
+          </p>
+        </div>
         <Header />
         {children}
         <Footer />

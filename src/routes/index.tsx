@@ -229,7 +229,7 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
         </div>
         <div>
           <p className="font-condensed text-xs uppercase tracking-[0.18em] text-[var(--fg-faint)]">
-            {isIOS ? 'Download on the' : 'Get it on'}
+            {isIOS ? 'Get it on' : 'Download on'}
           </p>
           <p className="font-heading font-bold text-[0.8rem] text-[var(--fg-muted)] leading-tight">
             {isIOS ? 'App Store' : 'Google Play'}
@@ -278,10 +278,10 @@ function GeometricBackground() {
         </mask>
       </defs>
 
-      {/* Structured dot grid */}
-      <g mask="url(#bgMask)">
+      {/* Structured dot grid — fill uses --hero-dot so it adapts to light/dark */}
+      <g mask="url(#bgMask)" style={{ fill: 'var(--hero-dot)' }}>
         {dots.map(({ x, y, i }) => (
-          <circle key={i} cx={x} cy={y} r="1.4" fill="white" />
+          <circle key={i} cx={x} cy={y} r="1.4" />
         ))}
       </g>
 
@@ -307,7 +307,7 @@ function GeometricBackground() {
         y1={H}
         x2={W * 0.72}
         y2="0"
-        stroke="rgba(255,255,255,0.022)"
+        style={{ stroke: 'var(--hero-dot)' }}
         strokeWidth="1"
       />
     </svg>
@@ -333,7 +333,7 @@ function ServiceMarquee() {
         {[...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-accent)] whitespace-nowrap"
+            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-muted)] whitespace-nowrap"
           >
             {item}
             <span className="text-gold opacity-50 text-[0.44rem]">◆</span>
@@ -506,7 +506,7 @@ function LandingPage() {
                   style={{ borderColor: 'rgba(201,168,76,0.3)' }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                  <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.22em] text-gold/72">
+                  <span className="font-condensed text-sm font-bold uppercase tracking-[0.22em] text-gold/72">
                     Coming to iOS &amp; Android
                   </span>
                 </motion.div>
@@ -586,7 +586,7 @@ function LandingPage() {
             <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight mb-14">
               Everything in
               <br />
-              <span className="dark:text-[var(--fg-faint)]">One App.</span>
+              <span style={{ color: 'var(--fg-faint)' }}>One App.</span>
             </h2>
           </motion.div>
 
@@ -694,7 +694,7 @@ function LandingPage() {
               <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[1.3] tracking-tight mb-5">
                 Be First
                 <br />
-                <span className="dark:text-[var(--fg-faint)] text-[var(--accent-faint)]">To Know.</span>
+                <span style={{ color: 'var(--fg-faint)' }}>To Know.</span>
               </h2>
               <p className="text-[var(--fg-muted)] text-sm leading-relaxed mb-10">
                 Drop us your details and we'll reach out the moment the app is ready — plus early access perks.
@@ -702,7 +702,7 @@ function LandingPage() {
 
               {/* Launch callout */}
               <div className="border-l border-gold/30 pl-5">
-                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] dark:text-[var(--fg-faint)] text-[var(--accent-faint)] mb-2">
+                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] mb-2" style={{ color: 'var(--fg-faint)' }}>
                   Launch Status
                 </p>
                 <p className="font-heading font-black leading-none text-[var(--fg)]" style={{ fontSize: '2.2rem' }}>
