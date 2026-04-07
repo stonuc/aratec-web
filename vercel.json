@@ -1,4 +1,5 @@
 {
-  "src": "/(.*)",
-  "dest": "/index.html"
+  "framework": null,
+  "buildCommand": "bun run build",
+  "installCommand": "bun install"
 }

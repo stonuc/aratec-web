@@ -74,6 +74,154 @@ const cardIn = {
   },
 }
 
+// ── Phone mockup ─────────────────────────────────────────────────────────────
+
+function PhoneMockup() {
+  const quickActions = ['Airtime', 'Data', 'Power', 'Cable']
+  const recent = ['Airtime — MTN', 'DSTV Premium', 'Prepaid Meter']
+
+  return (
+    <div className="relative flex-shrink-0">
+      {/* Ambient glow behind the phone */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          inset: '-40px',
+          background: 'radial-gradient(ellipse 55% 65% at 50% 52%, rgba(13,13,107,0.65) 0%, transparent 70%)',
+          filter: 'blur(32px)',
+        }}
+      />
+
+      {/* Phone chassis */}
+      <div
+        className="relative border border-white/[0.06] bg-[#07071a]"
+        style={{ width: 218, height: 448, borderRadius: '2.6rem' }}
+      >
+        {/* Side buttons */}
+        <div className="absolute -right-[2px] top-20 w-[2px] h-10 rounded-r bg-white/[0.06]" />
+        <div className="absolute -left-[2px] top-16 w-[2px] h-6 rounded-l bg-white/[0.06]" />
+        <div className="absolute -left-[2px] top-28 w-[2px] h-6 rounded-l bg-white/[0.06]" />
+
+        {/* Screen */}
+        <div
+          className="absolute bg-navy overflow-hidden"
+          style={{ inset: '1px', borderRadius: '2.5rem' }}
+        >
+          {/* Dynamic island */}
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-[#050508] z-10" />
+
+          {/* App UI */}
+          <div className="absolute inset-0 flex flex-col pt-10">
+
+            {/* Header bar */}
+            <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/[0.06]">
+              <div>
+                <p className="font-condensed text-[0.38rem] uppercase tracking-[0.2em] text-white/28">ARATEC</p>
+                <p className="font-heading font-black text-[0.82rem] text-white leading-tight mt-0.5">Dashboard</p>
+              </div>
+              <div className="w-6 h-6 rounded-full bg-white/[0.06] border border-white/8" />
+            </div>
+
+            {/* Balance card */}
+            <div className="mx-4 mt-3.5 rounded-2xl bg-[#060628] border border-white/[0.07] p-3.5 mb-3">
+              <p className="font-condensed text-[0.36rem] uppercase tracking-[0.2em] text-white/30 mb-0.5">
+                Available Balance
+              </p>
+              <p className="font-heading font-black text-[1.4rem] text-white leading-none">₦ ——</p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <div className="flex-1 h-px bg-white/[0.06]" />
+                <span className="font-condensed text-[0.3rem] uppercase tracking-[0.18em] text-white/20">
+                  Coming Soon
+                </span>
+                <div className="flex-1 h-px bg-white/[0.06]" />
+              </div>
+            </div>
+
+            {/* Quick action grid */}
+            <div className="px-4 grid grid-cols-4 gap-1.5 mb-3">
+              {quickActions.map((s, i) => (
+                <div key={s} className="bg-white/[0.04] rounded-xl p-2 text-center border border-white/[0.06]">
+                  <div
+                    className="w-4 h-4 rounded-lg mx-auto mb-1 border border-gold/18 bg-gold/8"
+                    style={{ opacity: 0.5 + i * 0.12 }}
+                  />
+                  <p className="font-condensed text-[0.28rem] uppercase tracking-wide text-white/30">{s}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Recent transactions */}
+            <div className="px-4 flex-1 overflow-hidden">
+              <p className="font-condensed text-[0.33rem] uppercase tracking-[0.2em] text-white/22 mb-2">
+                Recent
+              </p>
+              <div className="space-y-2">
+                {recent.map((t) => (
+                  <div key={t} className="flex items-center gap-2 pb-2 border-b border-white/[0.05]">
+                    <div className="w-5 h-5 rounded-lg bg-white/[0.04] border border-white/[0.07] flex-shrink-0" />
+                    <div className="flex-1">
+                      <div className="w-14 h-1.5 rounded bg-white/14 mb-1" />
+                      <div className="w-9 h-1 rounded bg-white/7" />
+                    </div>
+                    <div className="w-7 h-1.5 rounded bg-gold/18" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom nav */}
+            <div className="mx-4 mb-3 flex items-center justify-around py-2.5 border-t border-white/[0.06]">
+              {[true, false, false, false].map((active, i) => (
+                <div
+                  key={i}
+                  className={`w-5 h-5 rounded-lg border ${active ? 'border-gold/30 bg-gold/12' : 'border-white/[0.07] bg-white/[0.03]'}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Home indicator */}
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-14 h-[3px] rounded-full bg-white/16" />
+      </div>
+    </div>
+  )
+}
+
+// ── App store badges ──────────────────────────────────────────────────────────
+
+function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
+  const isIOS = platform === 'ios'
+  return (
+    <div className="relative select-none cursor-not-allowed">
+      <div className="flex items-center gap-3 border border-white/10 rounded-xl px-4 py-2.5 bg-white/[0.03] transition-colors duration-200">
+        <div className="opacity-30 flex-shrink-0">
+          {isIOS ? (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-white">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
+              <path d="M3.18 23.76c.3.17.64.24.99.2l12.6-7.27-2.61-2.61zm15.67-9.57L16.06 12.5l2.79-2.69-2.24-1.29L4 2.04c-.35-.04-.69.03-.99.2l12.37 12.37zM2.5 3.56C2.19 3.9 2 4.38 2 5v14c0 .62.19 1.1.5 1.44l.07.06L16.06 12.5v-.08L2.57 3.5z" />
+            </svg>
+          )}
+        </div>
+        <div>
+          <p className="font-condensed text-[0.44rem] uppercase tracking-[0.18em] text-white/28">
+            {isIOS ? 'Download on the' : 'Get it on'}
+          </p>
+          <p className="font-heading font-bold text-[0.8rem] text-white/42 leading-tight">
+            {isIOS ? 'App Store' : 'Google Play'}
+          </p>
+        </div>
+      </div>
+      <span className="absolute -top-2 -right-1.5 bg-gold text-[#060618] font-condensed font-black text-[0.36rem] uppercase tracking-[0.14em] px-2 py-[3px] rounded-full leading-none">
+        Soon
+      </span>
+    </div>
+  )
+}
+
 // ── Geometric dot-grid background ────────────────────────────────────────────
 
 function GeometricBackground() {
@@ -278,12 +426,6 @@ const valueProps = [
   },
 ]
 
-const heroStats = [
-  { value: '8+', label: 'Services' },
-  { value: '99.9%', label: 'Uptime' },
-  { value: '<5s', label: 'Per Payment' },
-]
-
 // ── Landing page ──────────────────────────────────────────────────────────────
 
 function LandingPage() {
@@ -342,9 +484,9 @@ function LandingPage() {
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-flex items-center gap-2.5 border border-gold/20 rounded-full px-4 py-1.5 mb-8"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
                   <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.22em] text-gold/72">
-                    Nigeria's Utility Payment Platform
+                    Coming to iOS &amp; Android
                   </span>
                 </motion.div>
 
@@ -353,13 +495,13 @@ function LandingPage() {
                   initial={{ opacity: 0, y: 36 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.09 }}
-                  className="font-heading font-black leading-[0.9] tracking-tight mb-7 text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.8rem]"
+                  className="font-heading font-black leading-[0.9] tracking-tight mb-7 text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]"
                 >
-                  Pay Your Way
+                  One App.
                   <br />
-                  <span className="text-white/16">With No</span>
+                  <span className="text-white/16">Every</span>
                   {' '}
-                  <span className="text-gold">Delay.</span>
+                  <span className="text-gold">Bill.</span>
                 </motion.h1>
 
                 {/* Subtext */}
@@ -367,62 +509,43 @@ function LandingPage() {
                   initial={{ opacity: 0, y: 22 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.19 }}
-                  className="text-white/44 text-base sm:text-lg leading-relaxed max-w-[400px] mb-10"
+                  className="text-white/44 text-base sm:text-lg leading-relaxed max-w-100 mb-10"
                 >
                   Airtime, data, electricity, cable TV, and exam cards —
-                  one secure platform built for Nigeria.
+                  all from a single tap. Built for Nigeria, launching soon.
                 </motion.p>
 
-                {/* CTAs */}
+                {/* App store badges */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.29 }}
-                  className="flex flex-wrap gap-3.5"
+                  className="flex flex-wrap gap-3 mb-7"
                 >
-                  <motion.button
-                    whileHover={{
-                      scale: 1.05,
-                      boxShadow: '0 0 48px rgba(201,168,76,0.38)',
-                    }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => scrollTo('contact')}
-                    className="bg-gold text-[#060618] font-condensed font-bold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full cursor-pointer inline-flex items-center gap-2"
-                  >
-                    Start Paying <ArrowRight size={13} strokeWidth={2.5} />
-                  </motion.button>
-
-                  <motion.button
-                    whileHover={{ scale: 1.04, borderColor: 'rgba(255,255,255,0.28)' }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => scrollTo('services')}
-                    className="border border-white/12 text-white/65 font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full cursor-pointer hover:text-white hover:bg-white/5 transition-colors"
-                  >
-                    Learn More
-                  </motion.button>
+                  <AppBadge platform="ios" />
+                  <AppBadge platform="android" />
                 </motion.div>
+
+                {/* Notify CTA */}
+                <motion.button
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.42 }}
+                  onClick={() => scrollTo('contact')}
+                  className="inline-flex items-center gap-2 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.18em] text-white/36 hover:text-gold transition-colors duration-200 cursor-pointer"
+                >
+                  Notify me at launch <ArrowRight size={11} strokeWidth={2.5} />
+                </motion.button>
               </div>
 
-              {/* Right: stat cards (desktop only) */}
+              {/* Right: phone mockup (desktop only) */}
               <motion.div
-                initial={{ opacity: 0, x: 36 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-                className="hidden lg:flex flex-col gap-2 flex-shrink-0 mt-10 lg:mt-0"
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.38 }}
+                className="hidden lg:flex justify-center shrink-0 mt-10 lg:mt-0"
               >
-                {heroStats.map(({ value, label }) => (
-                  <div
-                    key={label}
-                    className="border border-white/7 rounded-2xl px-9 py-6 bg-white/3"
-                  >
-                    <p className="font-heading font-black text-[2.5rem] leading-none text-white mb-1.5">
-                      {value}
-                    </p>
-                    <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/30">
-                      {label}
-                    </p>
-                  </div>
-                ))}
+                <PhoneMockup />
               </motion.div>
 
             </div>
@@ -438,9 +561,9 @@ function LandingPage() {
           <motion.div variants={fadeUp}>
             <SectionLabel number="01" label="Services" />
             <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight mb-14">
-              All Your Payments,
+              Everything in
               <br />
-              <span className="text-white/16">One Platform.</span>
+              <span className="text-white/16">One App.</span>
             </h2>
           </motion.div>
 
@@ -537,24 +660,24 @@ function LandingPage() {
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 xl:gap-28">
 
             {/* Left: statement */}
-            <motion.div variants={fadeUp} className="lg:max-w-[290px] flex-shrink-0">
-              <SectionLabel number="03" label="Contact" />
+            <motion.div variants={fadeUp} className="lg:max-w-72.5 shrink-0">
+              <SectionLabel number="03" label="Stay in the Loop" />
               <h2 className="font-heading font-black text-4xl sm:text-5xl text-white leading-[0.92] tracking-tight mb-5">
-                Let's Get You
+                Be First
                 <br />
-                <span className="text-white/16">Started.</span>
+                <span className="text-white/16">To Know.</span>
               </h2>
               <p className="text-white/40 text-sm leading-relaxed mb-10">
-                Questions or partnership inquiries? Our team responds within 24 hours.
+                Drop us your details and we'll reach out the moment the app is ready — plus early access perks.
               </p>
 
-              {/* Response time callout */}
+              {/* Launch callout */}
               <div className="border-l border-gold/30 pl-5">
                 <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/26 mb-2">
-                  Avg. Response Time
+                  Launch Status
                 </p>
-                <p className="font-heading font-black leading-none text-white" style={{ fontSize: '3.2rem' }}>
-                  24<span className="text-gold">h</span>
+                <p className="font-heading font-black leading-none text-white" style={{ fontSize: '2.2rem' }}>
+                  Coming <span className="text-gold">Soon</span>
                 </p>
               </div>
             </motion.div>
