@@ -554,15 +554,15 @@ function LandingPage() {
                 </motion.div>
 
                 {/* Notify CTA */}
-                <motion.button
+                {/* <motion.button
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.5, delay: 0.42 }}
                   onClick={() => scrollTo('contact')}
-                  className="inline-flex items-center gap-2 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.18em] text-white/36 hover:text-gold transition-colors duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-2 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.18em] text-black! dark:text-white! hover:text-gold! transition-colors duration-200 cursor-pointer"
                 >
                   Notify me at launch <ArrowRight size={11} strokeWidth={2.5} />
-                </motion.button>
+                </motion.button> */}
               </div>
 
               {/* Right: phone mockup (desktop only) */}
