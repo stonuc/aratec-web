@@ -114,8 +114,8 @@ function PageLoader() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"
-              style={{ animationDelay: `${i * 0.18}s` }}
+              className="w-1.5 h-1.5 rounded-full bg-gold splash-dot"
+              style={{ animationDelay: `${i * 0.2}s` }}
             />
           ))}
         </div>

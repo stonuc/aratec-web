@@ -15,7 +15,39 @@ import {
   ArrowRight,
 } from 'lucide-react'
 
-export const Route = createFileRoute('/')({ component: LandingPage })
+// ── Splash loader (shows on page reload for ~2.2 s) ──────────────────────────
+
+function SplashLoader() {
+  return (
+    <div className="fixed inset-0 z-[100] bg-[#050508] flex flex-col items-center justify-center gap-8">
+      <img
+        src="/aratec%20logo2.png"
+        alt="ARATEC"
+        className="h-12 w-auto rounded-xl opacity-80"
+      />
+      <div className="flex items-center gap-2.5">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="w-1.5 h-1.5 rounded-full bg-gold splash-dot"
+            style={{ animationDelay: `${i * 0.2}s` }}
+          />
+        ))}
+      </div>
+      <span className="font-condensed text-[0.55rem] font-bold uppercase tracking-[0.26em] text-white/18">
+        Pay Your Way With No Delay
+      </span>
+    </div>
+  )
+}
+
+export const Route = createFileRoute('/')({
+  loader: async () => ({}),
+  pendingComponent: SplashLoader,
+  pendingMs: 0,
+  pendingMinMs: 2200,
+  component: LandingPage,
+})
 
 // ── Animation variants ────────────────────────────────────────────────────────
 
