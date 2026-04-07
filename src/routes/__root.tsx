@@ -1,0 +1,187 @@
+import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import { AlertTriangle, ArrowRight, Home } from 'lucide-react'
+import Footer from '../components/Footer'
+import Header from '../components/Header'
+import appCss from '../styles.css?url'
+
+// ── Not found (404) ────────────────────────────────────────────────────────────
+
+function NotFoundPage() {
+  return (
+    <main className="bg-[#050508] text-white min-h-[82vh] flex items-center relative overflow-hidden">
+      <span
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-white select-none pointer-events-none tabular-nums"
+        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.025 }}
+        aria-hidden="true"
+      >
+        404
+      </span>
+
+      <div className="page-wrap relative z-10 py-24">
+        <div className="flex items-center gap-4 mb-6">
+          <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
+            Error — 404
+          </span>
+          <div className="w-12 h-px bg-white/8" />
+        </div>
+
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-white leading-[0.92] tracking-tight mb-6">
+          Page Not Found.
+        </h1>
+
+        <p className="text-white/44 text-base sm:text-lg leading-relaxed max-w-md mb-10">
+          The page you're looking for doesn't exist or has been moved.
+          Let's get you back on track.
+        </p>
+
+        <Link
+          to="/"
+          className="bg-gold text-[#060618] font-condensed font-bold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full inline-flex items-center gap-2"
+        >
+          Back to Home <ArrowRight size={13} strokeWidth={2.5} />
+        </Link>
+      </div>
+    </main>
+  )
+}
+
+// ── Error boundary ─────────────────────────────────────────────────────────────
+
+function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
+  return (
+    <main className="bg-[#050508] text-white min-h-[82vh] flex items-center relative overflow-hidden">
+      <span
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-white select-none pointer-events-none tabular-nums"
+        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.025 }}
+        aria-hidden="true"
+      >
+        500
+      </span>
+
+      <div className="page-wrap relative z-10 py-24">
+        <div className="flex items-center gap-3 mb-6">
+          <AlertTriangle size={13} className="text-gold/70" />
+          <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
+            Error — 500
+          </span>
+        </div>
+
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-white leading-[0.92] tracking-tight mb-6">
+          Something Went Wrong.
+        </h1>
+
+        <p className="text-white/44 text-base leading-relaxed max-w-md mb-4">
+          An unexpected error occurred. Please try again or return home.
+        </p>
+
+        {import.meta.env.DEV && (
+          <pre className="text-red-400/60 text-xs font-mono mb-8 max-w-lg bg-red-500/5 border border-red-500/10 rounded-xl p-4 overflow-auto whitespace-pre-wrap">
+            {error.message}
+          </pre>
+        )}
+
+        <div className="flex flex-wrap gap-3">
+          <button
+            onClick={reset}
+            className="bg-gold text-[#060618] font-condensed font-bold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full cursor-pointer"
+          >
+            Try Again
+          </button>
+          <Link
+            to="/"
+            className="border border-white/12 text-white/60 font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full inline-flex items-center gap-2 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            <Home size={12} /> Go Home
+          </Link>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+// ── Page loader (pending) ──────────────────────────────────────────────────────
+
+function PageLoader() {
+  return (
+    <div className="bg-[#050508] min-h-[60vh] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-7">
+        <img
+          src="/aratec%20logo2.png"
+          alt="ARATEC"
+          className="h-11 w-auto rounded-xl opacity-70"
+        />
+        <div className="flex items-center gap-2">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"
+              style={{ animationDelay: `${i * 0.18}s` }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── Root route ─────────────────────────────────────────────────────────────────
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: 'ARATEC — Pay Your Way With No Delay' },
+      {
+        name: 'description',
+        content:
+          'ARATEC makes Nigerian utility payments effortless — airtime, data, electricity, cable TV, and exam cards all in one secure platform. No stress, no delays.',
+      },
+      { name: 'theme-color', content: '#0D0D6B' },
+      { name: 'robots', content: 'index, follow' },
+      // Open Graph
+      { property: 'og:type', content: 'website' },
+      { property: 'og:title', content: 'ARATEC — Pay Your Way With No Delay' },
+      {
+        property: 'og:description',
+        content:
+          'Instant airtime, data, electricity, cable TV, and exam card payments — one secure platform built for Nigeria.',
+      },
+      { property: 'og:image', content: '/aratec%20logo2.png' },
+      { property: 'og:locale', content: 'en_NG' },
+      // Twitter
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'ARATEC — Pay Your Way With No Delay' },
+      {
+        name: 'twitter:description',
+        content: 'Instant utility payments for Nigeria. Airtime, data, electricity, cable TV and more.',
+      },
+    ],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', href: '/favicon.ico' },
+    ],
+  }),
+
+  notFoundComponent: NotFoundPage,
+  errorComponent: ({ error, reset }) => <ErrorPage error={error} reset={reset} />,
+  pendingComponent: PageLoader,
+
+  shellComponent: RootDocument,
+})
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body className="font-sans antialiased bg-[#050508] text-white">
+        <Header />
+        {children}
+        <Footer />
+        <Scripts />
+      </body>
+    </html>
+  )
+}
