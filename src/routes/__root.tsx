@@ -4,6 +4,42 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import appCss from '../styles.css?url'
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://aratec-theta.vercel.app'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'ARATEC',
+      url: SITE_URL,
+      logo: `${SITE_URL}/aratec%20logo2.png`,
+      description: "Nigeria's mobile utility payment platform — airtime, data, electricity, cable TV, and exam cards in one tap.",
+      areaServed: 'NG',
+      foundingLocation: { '@type': 'Country', name: 'Nigeria' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'ARATEC',
+      description: 'Pay Your Way With No Delay',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'MobileApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'ARATEC',
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'FinanceApplication',
+      description: "Nigeria's mobile utility payment app — pay for airtime, data, electricity, cable TV, and exam cards from a single tap.",
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+}
+
 // ── Not found (404) ────────────────────────────────────────────────────────────
 
 function NotFoundPage() {
@@ -139,27 +175,39 @@ export const Route = createRootRoute({
       },
       { name: 'theme-color', content: '#0D0D6B' },
       { name: 'robots', content: 'index, follow' },
+      { name: 'application-name', content: 'ARATEC' },
       // Open Graph
       { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'ARATEC' },
+      { property: 'og:url', content: SITE_URL },
       { property: 'og:title', content: 'ARATEC — Pay Your Way With No Delay' },
       {
         property: 'og:description',
         content:
-          'Instant airtime, data, electricity, cable TV, and exam card payments — one secure platform built for Nigeria.',
+          'One app for every bill. Airtime, data, electricity, cable TV, and exam card payments — built for Nigeria. Coming to iOS & Android.',
       },
-      { property: 'og:image', content: '/aratec%20logo2.png' },
+      { property: 'og:image', content: `${SITE_URL}/512x512.png` },
+      { property: 'og:image:width', content: '512' },
+      { property: 'og:image:height', content: '512' },
+      { property: 'og:image:alt', content: 'ARATEC logo' },
       { property: 'og:locale', content: 'en_NG' },
       // Twitter
-      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:card', content: 'summary' },
       { name: 'twitter:title', content: 'ARATEC — Pay Your Way With No Delay' },
       {
         name: 'twitter:description',
-        content: 'Instant utility payments for Nigeria. Airtime, data, electricity, cable TV and more.',
+        content: 'One app for every bill. Nigeria\'s mobile payment app — coming to iOS & Android.',
       },
+      { name: 'twitter:image', content: `${SITE_URL}/512x512.png` },
+      { name: 'twitter:image:alt', content: 'ARATEC logo' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.ico' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/manifest.json' },
     ],
   }),
 
@@ -175,6 +223,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body className="font-sans antialiased bg-[#050508] text-white">
         <Header />

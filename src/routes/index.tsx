@@ -15,6 +15,8 @@ import {
   ArrowRight,
 } from 'lucide-react'
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://aratec.ng'
+
 // ── Splash loader (shows on page reload for ~2.2 s) ──────────────────────────
 
 function SplashLoader() {
@@ -42,6 +44,29 @@ function SplashLoader() {
 }
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { title: 'ARATEC — One App. Every Bill. Coming Soon.' },
+      {
+        name: 'description',
+        content:
+          "ARATEC is Nigeria's mobile payment app — pay for airtime, data, electricity, cable TV, and exam cards from a single tap. Coming to iOS & Android.",
+      },
+      { property: 'og:title', content: 'ARATEC — One App. Every Bill. Coming Soon.' },
+      {
+        property: 'og:description',
+        content:
+          "Pay for airtime, data, electricity, cable TV, and exam cards from one tap. Nigeria's payment app — launching soon on iOS & Android.",
+      },
+      { property: 'og:url', content: SITE_URL },
+      { name: 'twitter:title', content: 'ARATEC — One App. Every Bill. Coming Soon.' },
+      {
+        name: 'twitter:description',
+        content:
+          "Nigeria's mobile payment app — every bill from one tap. Coming to iOS & Android.",
+      },
+    ],
+  }),
   loader: async () => ({}),
   pendingComponent: SplashLoader,
   pendingMs: 0,

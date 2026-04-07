@@ -5,6 +5,8 @@ import {
   ArrowRight, ShieldCheck, Clock, Globe,
 } from 'lucide-react'
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://aratec.ng'
+
 export const Route = createFileRoute('/about')({
   head: () => ({
     meta: [
@@ -13,6 +15,18 @@ export const Route = createFileRoute('/about')({
         name: 'description',
         content:
           'ARATEC was built to eliminate the friction in Nigerian utility payments. Learn our story, mission, and the technology powering instant payments.',
+      },
+      { property: 'og:title', content: 'About — ARATEC' },
+      {
+        property: 'og:description',
+        content:
+          'Built to eliminate the friction in Nigerian utility payments. Learn the story and technology behind ARATEC.',
+      },
+      { property: 'og:url', content: `${SITE_URL}/about` },
+      { name: 'twitter:title', content: 'About — ARATEC' },
+      {
+        name: 'twitter:description',
+        content: 'The story behind ARATEC — built to make Nigerian utility payments effortless.',
       },
     ],
   }),

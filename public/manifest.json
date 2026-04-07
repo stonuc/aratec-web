@@ -1,6 +1,7 @@
 {
- "name": "Aratec",
-  "short_name": "Aratec",
+  "name": "ARATEC",
+  "short_name": "ARATEC",
+  "description": "Nigeria's mobile utility payment app — airtime, data, electricity, cable TV, and exam cards in one tap.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -10,16 +11,20 @@
     {
       "src": "192x192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any"
     },
     {
       "src": "512x512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0D0D6B",
+  "background_color": "#050508",
+  "orientation": "portrait",
+  "categories": ["finance", "utilities"]
 }

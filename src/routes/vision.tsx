@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://aratec.ng'
+
 export const Route = createFileRoute('/vision')({
   head: () => ({
     meta: [
@@ -10,6 +12,18 @@ export const Route = createFileRoute('/vision')({
         name: 'description',
         content:
           'ARATEC exists to make financial access effortless for every Nigerian. Our vision, mission, and the values that shape every decision we make.',
+      },
+      { property: 'og:title', content: 'Vision & Mission — ARATEC' },
+      {
+        property: 'og:description',
+        content:
+          'Built with purpose. The vision, mission, and values that drive ARATEC — Nigeria\'s mobile utility payment platform.',
+      },
+      { property: 'og:url', content: `${SITE_URL}/vision` },
+      { name: 'twitter:title', content: 'Vision & Mission — ARATEC' },
+      {
+        name: 'twitter:description',
+        content: 'The vision, mission, and values behind ARATEC — built to make financial access effortless for every Nigerian.',
       },
     ],
   }),
