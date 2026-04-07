@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
 // Nav links: path links use TanStack Link, hash links use <a href="/#section">
 const navLinks = [
@@ -41,9 +42,10 @@ export default function Header() {
         className={[
           'fixed top-0 left-0 right-0 z-[70] transition-all duration-300',
           scrolled && !mobileOpen
-            ? 'bg-[#060618]/93 backdrop-blur-md border-b border-white/6'
+            ? 'backdrop-blur-md border-b border-[var(--border)]'
             : 'bg-transparent',
         ].join(' ')}
+        style={scrolled && !mobileOpen ? { backgroundColor: 'var(--header-scrolled-bg)' } : {}}
       >
         <div className="page-wrap flex items-center justify-between py-4 sm:py-5">
 
@@ -64,7 +66,7 @@ export default function Header() {
                   key={label}
                   to={href as '/'}
                   className="nav-link"
-                  activeProps={{ className: 'nav-link [&::after]:scale-x-100 !text-white' }}
+                  activeProps={{ className: 'nav-link [&::after]:scale-x-100 !text-[var(--fg)]' }}
                   activeOptions={{ exact: href === '/' }}
                 >
                   {label}
@@ -77,19 +79,22 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Desktop CTA */}
-          <motion.a
-            href="/#contact"
-            whileHover={{ scale: 1.06, boxShadow: '0 0 32px rgba(201,168,76,0.32)' }}
-            whileTap={{ scale: 0.94 }}
-            className="hidden md:inline-flex items-center bg-gold text-[#060618] font-condensed font-bold text-[0.65rem] uppercase tracking-[0.18em] px-5 py-2.5 rounded-full cursor-pointer"
-          >
-            Get Started
-          </motion.a>
+          {/* Desktop right: theme toggle + CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
+            <motion.a
+              href="/#contact"
+              whileHover={{ scale: 1.06, boxShadow: '0 0 32px rgba(201,168,76,0.32)' }}
+              whileTap={{ scale: 0.94 }}
+              className="inline-flex items-center bg-gold text-[#060618] font-condensed font-bold text-[0.65rem] uppercase tracking-[0.18em] px-5 py-2.5 rounded-full cursor-pointer"
+            >
+              Get Started
+            </motion.a>
+          </div>
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden text-white p-1.5 cursor-pointer"
+            className="md:hidden text-[var(--fg)] p-1.5 cursor-pointer"
             aria-label="Toggle navigation"
             onClick={() => setMobileOpen((v) => !v)}
           >
@@ -123,6 +128,7 @@ export default function Header() {
       </header>
 
       {/* ── Fullscreen mobile overlay ─────────────────────────────────────────── */}
+      {/* Keep overlay dark navy — it's a deliberate brand accent */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -191,7 +197,7 @@ export default function Header() {
               })}
             </nav>
 
-            {/* Bottom: CTA + tagline */}
+            {/* Bottom: CTA + theme toggle + tagline */}
             <div className="shrink-0 px-8 pb-12">
               <motion.a
                 href="/#contact"
@@ -200,10 +206,19 @@ export default function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-gold text-[#060618] font-condensed font-bold text-[0.68rem] uppercase tracking-[0.2em] px-7 py-3.5 rounded-full inline-block mb-6 cursor-pointer"
+                className="bg-gold text-[#060618] font-condensed font-bold text-[0.68rem] uppercase tracking-[0.2em] px-7 py-3.5 rounded-full inline-block mb-5 cursor-pointer"
               >
                 Get Started
               </motion.a>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.4 }}
+                className="mb-6"
+              >
+                <ThemeToggle />
+              </motion.div>
 
               <motion.p
                 initial={{ opacity: 0 }}

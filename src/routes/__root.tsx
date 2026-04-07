@@ -40,14 +40,17 @@ const structuredData = {
   ],
 }
 
+// Inline script: reads localStorage before first paint to avoid flash
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='dark'){d.classList.add('dark');d.style.colorScheme='dark';}else if(t==='auto'){var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;d.classList.add(dark?'dark':'light');d.style.colorScheme=dark?'dark':'light';}else{d.classList.add('light');d.style.colorScheme='light';}}catch(e){}})();`
+
 // ── Not found (404) ────────────────────────────────────────────────────────────
 
 function NotFoundPage() {
   return (
-    <main className="bg-[#050508] text-white min-h-[82vh] flex items-center relative overflow-hidden">
+    <main className="bg-[var(--bg)] text-[var(--fg)] min-h-[82vh] flex items-center relative overflow-hidden">
       <span
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-white select-none pointer-events-none tabular-nums"
-        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.025 }}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-[var(--fg)] select-none pointer-events-none tabular-nums"
+        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.04 }}
         aria-hidden="true"
       >
         404
@@ -58,14 +61,14 @@ function NotFoundPage() {
           <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
             Error — 404
           </span>
-          <div className="w-12 h-px bg-white/8" />
+          <div className="w-12 h-px bg-[var(--border-strong)]" />
         </div>
 
-        <h1 className="font-heading font-black text-5xl sm:text-7xl text-white leading-[0.92] tracking-tight mb-6">
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[0.92] tracking-tight mb-6">
           Page Not Found.
         </h1>
 
-        <p className="text-white/44 text-base sm:text-lg leading-relaxed max-w-md mb-10">
+        <p className="text-[var(--fg-muted)] text-base sm:text-lg leading-relaxed max-w-md mb-10">
           The page you're looking for doesn't exist or has been moved.
           Let's get you back on track.
         </p>
@@ -85,10 +88,10 @@ function NotFoundPage() {
 
 function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
   return (
-    <main className="bg-[#050508] text-white min-h-[82vh] flex items-center relative overflow-hidden">
+    <main className="bg-[var(--bg)] text-[var(--fg)] min-h-[82vh] flex items-center relative overflow-hidden">
       <span
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-white select-none pointer-events-none tabular-nums"
-        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.025 }}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-[var(--fg)] select-none pointer-events-none tabular-nums"
+        style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.04 }}
         aria-hidden="true"
       >
         500
@@ -102,11 +105,11 @@ function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
           </span>
         </div>
 
-        <h1 className="font-heading font-black text-5xl sm:text-7xl text-white leading-[0.92] tracking-tight mb-6">
+        <h1 className="font-heading font-black text-5xl sm:text-7xl text-[var(--fg)] leading-[0.92] tracking-tight mb-6">
           Something Went Wrong.
         </h1>
 
-        <p className="text-white/44 text-base leading-relaxed max-w-md mb-4">
+        <p className="text-[var(--fg-muted)] text-base leading-relaxed max-w-md mb-4">
           An unexpected error occurred. Please try again or return home.
         </p>
 
@@ -125,7 +128,7 @@ function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
           </button>
           <Link
             to="/"
-            className="border border-white/12 text-white/60 font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full inline-flex items-center gap-2 hover:text-white hover:bg-white/5 transition-colors"
+            className="border border-[var(--border-strong)] text-[var(--fg-muted)] font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full inline-flex items-center gap-2 hover:text-[var(--fg)] hover:bg-[var(--bg-alt)] transition-colors"
           >
             <Home size={12} /> Go Home
           </Link>
@@ -139,7 +142,7 @@ function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
 
 function PageLoader() {
   return (
-    <div className="bg-[#050508] min-h-[60vh] flex items-center justify-center">
+    <div className="bg-[var(--bg)] min-h-[60vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-7">
         <img
           src="/aratec%20logo2.png"
@@ -196,7 +199,7 @@ export const Route = createRootRoute({
       { name: 'twitter:title', content: 'ARATEC — Pay Your Way With No Delay' },
       {
         name: 'twitter:description',
-        content: 'One app for every bill. Nigeria\'s mobile payment app — coming to iOS & Android.',
+        content: "One app for every bill. Nigeria's mobile payment app — coming to iOS & Android.",
       },
       { name: 'twitter:image', content: `${SITE_URL}/512x512.png` },
       { name: 'twitter:image:alt', content: 'ARATEC logo' },
@@ -222,13 +225,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Blocking theme script — must run before stylesheet to avoid flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="font-sans antialiased bg-[#050508] text-white">
+      <body className="font-sans antialiased bg-[var(--bg)] text-[var(--fg)]">
         <Header />
         {children}
         <Footer />

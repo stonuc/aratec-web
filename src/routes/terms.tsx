@@ -5,7 +5,7 @@ export const Route = createFileRoute('/terms')({
   head: () => ({
     meta: [
       { title: 'Terms of Service — ARATEC' },
-      { name: 'description', content: 'Terms of Service for ARATEC — Nigeria\'s instant utility payments platform.' },
+      { name: 'description', content: "Terms of Service for ARATEC — Nigeria's instant utility payments platform." },
       { name: 'robots', content: 'noindex' },
     ],
   }),
@@ -54,7 +54,7 @@ const sections = [
   {
     title: 'Refund Policy',
     body: [
-      'If a transaction fails after payment has been deducted, ARATEC will initiate a refund to your wallet or original payment method within 24–72 hours, depending on your bank or card provider\'s processing time.',
+      "If a transaction fails after payment has been deducted, ARATEC will initiate a refund to your wallet or original payment method within 24–72 hours, depending on your bank or card provider's processing time.",
       'Completed transactions (where value has been delivered — airtime topped up, token generated, etc.) are non-refundable. For disputes, contact support@aratec.ng within 7 days of the transaction date.',
       'ARATEC is not liable for losses arising from incorrect details provided by the user (e.g., wrong phone number, meter number, or smartcard number).',
     ],
@@ -76,7 +76,7 @@ const sections = [
     title: 'Limitation of Liability',
     body: [
       'To the maximum extent permitted by Nigerian law, ARATEC shall not be liable for indirect, incidental, special, or consequential damages arising from your use of the Service, including but not limited to loss of profits, data, or business opportunities.',
-      'ARATEC\'s total liability for any claim arising under these Terms shall not exceed the total amount you paid to ARATEC in the 30 days preceding the event giving rise to the claim.',
+      "ARATEC's total liability for any claim arising under these Terms shall not exceed the total amount you paid to ARATEC in the 30 days preceding the event giving rise to the claim.",
     ],
   },
   {
@@ -95,10 +95,10 @@ const sections = [
 
 function TermsPage() {
   return (
-    <main className="bg-[#050508] text-white min-h-screen">
+    <main className="bg-[var(--bg)] text-[var(--fg)] min-h-screen">
 
       {/* Hero */}
-      <section className="pt-40 pb-16 px-4 border-b border-white/6">
+      <section className="pt-40 pb-16 px-4 border-b border-[var(--border)]">
         <div className="page-wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -109,12 +109,12 @@ function TermsPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 Legal
               </span>
-              <div className="w-12 h-px bg-white/8" />
+              <div className="w-12 h-px bg-[var(--border-strong)]" />
             </div>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight mb-4">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-4">
               Terms of Service
             </h1>
-            <p className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/30">
+            <p className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-muted)]">
               Effective Date: {EFFECTIVE_DATE}
             </p>
           </motion.div>
@@ -132,17 +132,17 @@ function TermsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.04 * (i % 4) }}
-                className="mb-10 pb-10 border-b border-white/6 last:border-0 last:mb-0"
+                className="mb-10 pb-10 border-b border-[var(--border)] last:border-0 last:mb-0"
               >
                 <div className="flex items-baseline gap-3 mb-4">
-                  <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-white/20 tabular-nums flex-shrink-0">
+                  <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-[var(--fg-faint)] tabular-nums flex-shrink-0">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-heading font-bold text-lg text-white">{title}</h2>
+                  <h2 className="font-heading font-bold text-lg text-[var(--fg)]">{title}</h2>
                 </div>
                 <div className="space-y-3 pl-7">
                   {body.map((para, j) => (
-                    <p key={j} className="text-white/45 text-sm leading-relaxed">
+                    <p key={j} className="text-[var(--fg-muted)] text-sm leading-relaxed">
                       {para}
                     </p>
                   ))}
@@ -152,11 +152,11 @@ function TermsPage() {
           </div>
 
           {/* Footer nav */}
-          <div className="mt-16 pt-8 border-t border-white/6 flex flex-wrap gap-5">
-            <Link to="/privacy" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35 hover:text-gold transition-colors">
+          <div className="mt-16 pt-8 border-t border-[var(--border)] flex flex-wrap gap-5">
+            <Link to="/privacy" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)] hover:text-gold transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35 hover:text-white transition-colors">
+            <Link to="/" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors">
               Back to Home
             </Link>
           </div>

@@ -72,15 +72,15 @@ const pillars = [
 
 function AboutPage() {
   return (
-    <main className="bg-[#050508] text-white">
+    <main className="bg-[var(--bg)] text-[var(--fg)]">
 
       {/* ── Hero ──────────────────────────────────────────────────────────────── */}
-      <section className="relative pt-40 pb-24 px-4 overflow-hidden bg-[#060618]">
+      <section className="relative pt-40 pb-24 px-4 overflow-hidden" style={{ backgroundColor: 'var(--hero-bg)', color: 'var(--hero-fg)' }}>
         {/* Dot grid */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.055) 1.2px, transparent 1.2px)',
+            backgroundImage: `radial-gradient(circle, var(--hero-dot) 1.2px, transparent 1.2px)`,
             backgroundSize: '28px 28px',
             maskImage: 'radial-gradient(ellipse 80% 60% at 15% 50%, black 0%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 15% 50%, black 0%, transparent 100%)',
@@ -90,7 +90,7 @@ function AboutPage() {
           className="absolute pointer-events-none"
           style={{
             top: '10%', left: '2%', width: '50%', height: '70%',
-            background: 'radial-gradient(ellipse, rgba(13,13,107,0.5) 0%, transparent 70%)',
+            background: `radial-gradient(ellipse, var(--hero-glow) 0%, transparent 70%)`,
             filter: 'blur(70px)',
           }}
         />
@@ -103,12 +103,13 @@ function AboutPage() {
             <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
               Our Story
             </span>
-            <div className="w-12 h-px bg-white/8" />
+            <div className="w-12 h-px" style={{ background: 'var(--hero-border)' }} />
           </motion.div>
 
           <motion.h1
             initial="hidden" animate="visible" variants={fadeUp} custom={0.08}
-            className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl text-white leading-[0.92] tracking-tight mb-7 max-w-3xl"
+            className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl leading-[0.92] tracking-tight mb-7 max-w-3xl"
+            style={{ color: 'var(--hero-fg)' }}
           >
             Built for Nigeria,
             <br />
@@ -117,7 +118,8 @@ function AboutPage() {
 
           <motion.p
             initial="hidden" animate="visible" variants={fadeUp} custom={0.17}
-            className="text-white/44 text-base sm:text-xl leading-relaxed max-w-xl"
+            className="text-base sm:text-xl leading-relaxed max-w-xl"
+            style={{ color: 'var(--hero-muted)' }}
           >
             ARATEC was born from a simple frustration: paying for utilities in Nigeria
             was unnecessarily hard. We built the platform we always wished existed.
@@ -126,7 +128,7 @@ function AboutPage() {
       </section>
 
       {/* ── Story ─────────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#050508]">
+      <section className="py-24 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
@@ -138,14 +140,14 @@ function AboutPage() {
                 <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                   01 — The Problem
                 </span>
-                <div className="flex-1 h-px bg-white/8" />
+                <div className="flex-1 h-px bg-[var(--border)]" />
               </div>
-              <h2 className="font-heading font-black text-3xl sm:text-5xl text-white leading-[0.93] tracking-tight mb-6">
+              <h2 className="font-heading font-black text-3xl sm:text-5xl text-[var(--fg)] leading-[0.93] tracking-tight mb-6">
                 Too Many Apps,
                 <br />
-                <span className="text-white/20">Too Much Friction.</span>
+                <span className="text-[var(--fg-faint)]">Too Much Friction.</span>
               </h2>
-              <div className="space-y-4 text-white/45 text-base leading-relaxed">
+              <div className="space-y-4 text-[var(--fg-muted)] text-base leading-relaxed">
                 <p>
                   For too long, Nigerians have navigated a fragmented utility payments
                   landscape — a separate app for airtime, a different portal for electricity,
@@ -167,14 +169,14 @@ function AboutPage() {
                 <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                   02 — Our Response
                 </span>
-                <div className="flex-1 h-px bg-white/8" />
+                <div className="flex-1 h-px bg-[var(--border)]" />
               </div>
-              <h2 className="font-heading font-black text-3xl sm:text-5xl text-white leading-[0.93] tracking-tight mb-6">
+              <h2 className="font-heading font-black text-3xl sm:text-5xl text-[var(--fg)] leading-[0.93] tracking-tight mb-6">
                 One Platform.
                 <br />
-                <span className="text-white/20">Every Payment.</span>
+                <span className="text-[var(--fg-faint)]">Every Payment.</span>
               </h2>
-              <div className="space-y-4 text-white/45 text-base leading-relaxed">
+              <div className="space-y-4 text-[var(--fg-muted)] text-base leading-relaxed">
                 <p>
                   ARATEC consolidates every essential utility payment into a single,
                   fast, and reliable platform. One login, one interface, one trusted partner
@@ -191,7 +193,7 @@ function AboutPage() {
       </section>
 
       {/* ── Mission ───────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-navy">
+      <section className="py-24 px-4" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
@@ -202,9 +204,9 @@ function AboutPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 03 — Mission
               </span>
-              <div className="flex-1 h-px bg-white/15" />
+              <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
             </div>
-            <blockquote className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-[0.95] tracking-tight">
+            <blockquote className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
               "To give every Nigerian instant, reliable, and secure access to the utility
               payments that power daily life."
             </blockquote>
@@ -213,7 +215,7 @@ function AboutPage() {
       </section>
 
       {/* ── Phase 1 services ──────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#050508]">
+      <section className="py-24 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
@@ -224,18 +226,18 @@ function AboutPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 04 — Phase 1
               </span>
-              <div className="flex-1 h-px bg-white/8" />
+              <div className="flex-1 h-px bg-[var(--border)]" />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
               What We Offer
               <br />
-              <span className="text-white/18">Right Now.</span>
+              <span className="text-[var(--fg-faint)]">Right Now.</span>
             </h2>
           </motion.div>
 
           <div
             className="grid grid-cols-2 sm:grid-cols-4"
-            style={{ gap: '1px', background: 'rgba(255,255,255,0.07)' }}
+            style={{ gap: '1px', background: 'var(--border)' }}
           >
             {services.map(({ icon: Icon, label }, i) => (
               <motion.div
@@ -245,13 +247,13 @@ function AboutPage() {
                 viewport={{ once: true }}
                 variants={fadeUp}
                 custom={i * 0.05}
-                className="bg-[#050508] p-6 flex flex-col gap-4"
+                className="bg-[var(--bg)] p-6 flex flex-col gap-4"
               >
-                <span className="font-condensed text-[0.5rem] font-bold tracking-[0.24em] text-white/15 uppercase">
+                <span className="font-condensed text-[0.5rem] font-bold tracking-[0.24em] text-[var(--fg-faint)] uppercase">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <Icon size={17} strokeWidth={1.75} className="text-white/28" />
-                <p className="text-white/75 text-xs font-semibold leading-snug">{label}</p>
+                <Icon size={17} strokeWidth={1.75} className="text-[var(--fg-muted)]" />
+                <p className="text-[var(--fg)] text-xs font-semibold leading-snug">{label}</p>
               </motion.div>
             ))}
           </div>
@@ -259,7 +261,7 @@ function AboutPage() {
           <motion.p
             initial="hidden" whileInView="visible" viewport={{ once: true }}
             variants={fadeUp} custom={0.1}
-            className="mt-6 text-white/30 text-sm font-condensed font-semibold uppercase tracking-widest"
+            className="mt-6 text-[var(--fg-muted)] text-sm font-condensed font-semibold uppercase tracking-widest"
           >
             More services coming in Phase 2 — savings, bill splitting &amp; business payments
           </motion.p>
@@ -267,7 +269,7 @@ function AboutPage() {
       </section>
 
       {/* ── Technology pillars ────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-navy">
+      <section className="py-24 px-4" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
@@ -278,26 +280,27 @@ function AboutPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 05 — Technology
               </span>
-              <div className="flex-1 h-px bg-white/15" />
+              <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
               Enterprise Grade,
               <br />
-              <span className="text-white/18">From Day One.</span>
+              <span style={{ color: 'var(--accent-faint)' }}>From Day One.</span>
             </h2>
           </motion.div>
 
-          <div className="divide-y divide-white/10">
+          <div className="divide-y" style={{ borderColor: 'var(--accent-border)' }}>
             {pillars.map(({ icon: Icon, title, text }, i) => (
               <motion.div
                 key={title}
                 initial="hidden" whileInView="visible" viewport={{ once: true }}
                 variants={fadeUp} custom={i * 0.08}
                 className="flex items-start sm:items-center gap-5 sm:gap-10 py-8"
+                style={{ borderColor: 'var(--accent-border)' }}
               >
                 <span
-                  className="font-heading font-black leading-none select-none flex-shrink-0 text-white/5 tabular-nums"
-                  style={{ fontSize: 'clamp(3rem, 7vw, 5rem)', width: '2.8ch', textAlign: 'right' }}
+                  className="font-heading font-black leading-none select-none flex-shrink-0 tabular-nums"
+                  style={{ fontSize: 'clamp(3rem, 7vw, 5rem)', width: '2.8ch', textAlign: 'right', color: 'var(--accent-faint)' }}
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -306,9 +309,9 @@ function AboutPage() {
                     <div className="w-9 h-9 rounded-lg border border-gold/18 bg-gold/9 flex items-center justify-center flex-shrink-0">
                       <Icon size={15} className="text-gold" />
                     </div>
-                    <h3 className="font-heading font-bold text-base text-white">{title}</h3>
+                    <h3 className="font-heading font-bold text-base" style={{ color: 'var(--accent-fg)' }}>{title}</h3>
                   </div>
-                  <p className="text-white/40 text-sm leading-relaxed sm:max-w-sm">{text}</p>
+                  <p className="text-sm leading-relaxed sm:max-w-sm" style={{ color: 'var(--accent-muted)' }}>{text}</p>
                 </div>
               </motion.div>
             ))}
@@ -317,21 +320,21 @@ function AboutPage() {
       </section>
 
       {/* ── CTA ───────────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[#050508]">
+      <section className="py-24 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
             variants={fadeUp}
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 border-t border-white/8 pt-14"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 border-t border-[var(--border)] pt-14"
           >
             <div>
               <p className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70 mb-4">
                 Ready to start?
               </p>
-              <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight">
+              <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
                 Pay Your Way,
                 <br />
-                <span className="text-white/18">With No Delay.</span>
+                <span className="text-[var(--fg-faint)]">With No Delay.</span>
               </h2>
             </div>
             <Link

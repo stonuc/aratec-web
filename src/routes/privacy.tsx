@@ -78,7 +78,7 @@ const sections = [
     ],
   },
   {
-    title: 'Children\'s Privacy',
+    title: "Children's Privacy",
     body: [
       'The Service is not directed at individuals under 18 years of age. We do not knowingly collect personal data from minors. If you believe a minor has provided us with data, please contact privacy@aratec.ng immediately.',
     ],
@@ -100,10 +100,10 @@ const sections = [
 
 function PrivacyPage() {
   return (
-    <main className="bg-[#050508] text-white min-h-screen">
+    <main className="bg-[var(--bg)] text-[var(--fg)] min-h-screen">
 
       {/* Hero */}
-      <section className="pt-40 pb-16 px-4 border-b border-white/6">
+      <section className="pt-40 pb-16 px-4 border-b border-[var(--border)]">
         <div className="page-wrap">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -114,12 +114,12 @@ function PrivacyPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 Legal
               </span>
-              <div className="w-12 h-px bg-white/8" />
+              <div className="w-12 h-px bg-[var(--border-strong)]" />
             </div>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight mb-4">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/30">
+            <p className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-muted)]">
               Effective Date: {EFFECTIVE_DATE}
             </p>
           </motion.div>
@@ -129,11 +129,11 @@ function PrivacyPage() {
       {/* Intro */}
       <section className="pt-12 pb-0 px-4">
         <div className="page-wrap max-w-2xl">
-          <p className="text-white/44 text-base leading-relaxed">
+          <p className="text-[var(--fg-muted)] text-base leading-relaxed">
             At ARATEC, your privacy is a core principle — not an afterthought. This policy
             explains what data we collect, why we collect it, how we protect it, and the
             rights you have over it under the{' '}
-            <span className="text-white/70 font-medium">Nigeria Data Protection Act 2023</span>.
+            <span className="text-[var(--fg)] font-medium">Nigeria Data Protection Act 2023</span>.
           </p>
         </div>
       </section>
@@ -149,17 +149,17 @@ function PrivacyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.04 * (i % 4) }}
-                className="mb-10 pb-10 border-b border-white/6 last:border-0 last:mb-0"
+                className="mb-10 pb-10 border-b border-[var(--border)] last:border-0 last:mb-0"
               >
                 <div className="flex items-baseline gap-3 mb-4">
-                  <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-white/20 tabular-nums flex-shrink-0">
+                  <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-[var(--fg-faint)] tabular-nums flex-shrink-0">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-heading font-bold text-lg text-white">{title}</h2>
+                  <h2 className="font-heading font-bold text-lg text-[var(--fg)]">{title}</h2>
                 </div>
                 <div className="space-y-3 pl-7">
                   {body.map((para, j) => (
-                    <p key={j} className="text-white/45 text-sm leading-relaxed">
+                    <p key={j} className="text-[var(--fg-muted)] text-sm leading-relaxed">
                       {para}
                     </p>
                   ))}
@@ -169,11 +169,11 @@ function PrivacyPage() {
           </div>
 
           {/* Footer nav */}
-          <div className="mt-16 pt-8 border-t border-white/6 flex flex-wrap gap-5">
-            <Link to="/terms" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35 hover:text-gold transition-colors">
+          <div className="mt-16 pt-8 border-t border-[var(--border)] flex flex-wrap gap-5">
+            <Link to="/terms" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)] hover:text-gold transition-colors">
               Terms of Service
             </Link>
-            <Link to="/" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/35 hover:text-white transition-colors">
+            <Link to="/" className="font-condensed text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors">
               Back to Home
             </Link>
           </div>

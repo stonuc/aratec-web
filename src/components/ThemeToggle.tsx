@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { Sun, Moon, Monitor } from 'lucide-react'
 
 type ThemeMode = 'light' | 'dark' | 'auto'
 
 function getInitialMode(): ThemeMode {
   if (typeof window === 'undefined') {
-    return 'auto'
+    return 'light'
   }
 
   const stored = window.localStorage.getItem('theme')
@@ -12,7 +13,7 @@ function getInitialMode(): ThemeMode {
     return stored
   }
 
-  return 'auto'
+  return 'light'
 }
 
 function applyThemeMode(mode: ThemeMode) {
@@ -32,7 +33,7 @@ function applyThemeMode(mode: ThemeMode) {
 }
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<ThemeMode>('auto')
+  const [mode, setMode] = useState<ThemeMode>('light')
 
   useEffect(() => {
     const initialMode = getInitialMode()
@@ -55,6 +56,7 @@ export default function ThemeToggle() {
   }, [mode])
 
   function toggleMode() {
+    // cycle: light → dark → auto → light
     const nextMode: ThemeMode =
       mode === 'light' ? 'dark' : mode === 'dark' ? 'auto' : 'light'
     setMode(nextMode)
@@ -62,19 +64,28 @@ export default function ThemeToggle() {
     window.localStorage.setItem('theme', nextMode)
   }
 
-  const label =
-    mode === 'auto'
-      ? 'Theme mode: auto (system). Click to switch to light mode.'
-      : `Theme mode: ${mode}. Click to switch mode.`
+  const icons = {
+    light: <Sun size={13} strokeWidth={2.2} />,
+    dark: <Moon size={13} strokeWidth={2.2} />,
+    auto: <Monitor size={13} strokeWidth={2.2} />,
+  }
+
+  const labels = {
+    light: 'Light mode. Click for dark.',
+    dark: 'Dark mode. Click for auto.',
+    auto: 'Auto (system) mode. Click for light.',
+  }
 
   return (
     <button
       type="button"
+      id="theme-toggle"
       onClick={toggleMode}
-      aria-label={label}
-      title={label}
-      className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] shadow-[0_8px_22px_rgba(30,90,72,0.08)] transition hover:-translate-y-0.5"
+      aria-label={labels[mode]}
+      title={labels[mode]}
+      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-alt)] px-3 py-1.5 font-condensed text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-[var(--fg-muted)] shadow-sm hover:text-[var(--fg)] hover:border-[var(--border-strong)] transition-all duration-200 cursor-pointer"
     >
+      {icons[mode]}
       {mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'}
     </button>
   )

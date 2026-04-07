@@ -17,7 +17,7 @@ export const Route = createFileRoute('/vision')({
       {
         property: 'og:description',
         content:
-          'Built with purpose. The vision, mission, and values that drive ARATEC — Nigeria\'s mobile utility payment platform.',
+          "Built with purpose. The vision, mission, and values that drive ARATEC — Nigeria's mobile utility payment platform.",
       },
       { property: 'og:url', content: `${SITE_URL}/vision` },
       { name: 'twitter:title', content: 'Vision & Mission — ARATEC' },
@@ -49,7 +49,7 @@ const values = [
   {
     index: '02',
     title: 'Simplicity',
-    statement: 'If it takes more than a tap, we haven\'t done our job.',
+    statement: "If it takes more than a tap, we haven't done our job.",
     body: 'Complexity is a design failure. Our job is to absorb every edge case, every provider quirk, and every technical constraint — and present the user with one clean, obvious action.',
   },
   {
@@ -68,15 +68,15 @@ const values = [
 
 function VisionPage() {
   return (
-    <main className="bg-[#050508] text-white">
+    <main className="bg-[var(--bg)] text-[var(--fg)]">
 
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="relative pt-40 pb-28 px-4 overflow-hidden bg-[#060618]">
+      <section className="relative pt-40 pb-28 px-4 overflow-hidden" style={{ backgroundColor: 'var(--hero-bg)', color: 'var(--hero-fg)' }}>
         {/* Structured dot grid */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.05) 1.2px, transparent 1.2px)',
+            backgroundImage: `radial-gradient(circle, var(--hero-dot) 1.2px, transparent 1.2px)`,
             backgroundSize: '30px 30px',
             maskImage: 'radial-gradient(ellipse 70% 55% at 20% 50%, black 0%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 20% 50%, black 0%, transparent 100%)',
@@ -87,7 +87,7 @@ function VisionPage() {
           className="absolute pointer-events-none"
           style={{
             top: '8%', left: '0%', width: '52%', height: '80%',
-            background: 'radial-gradient(ellipse, rgba(13,13,107,0.48) 0%, transparent 70%)',
+            background: `radial-gradient(ellipse, var(--hero-glow) 0%, transparent 70%)`,
             filter: 'blur(80px)',
           }}
         />
@@ -104,12 +104,13 @@ function VisionPage() {
             <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
               Vision &amp; Mission
             </span>
-            <div className="w-12 h-px bg-white/8" />
+            <div className="w-12 h-px" style={{ background: 'var(--hero-border)' }} />
           </motion.div>
 
           <motion.h1
             initial="hidden" animate="visible" variants={fadeUp} custom={0.08}
-            className="font-heading font-black text-5xl sm:text-7xl lg:text-[6rem] text-white leading-[0.9] tracking-tight mb-8 max-w-3xl"
+            className="font-heading font-black text-5xl sm:text-7xl lg:text-[6rem] leading-[0.9] tracking-tight mb-8 max-w-3xl"
+            style={{ color: 'var(--hero-fg)' }}
           >
             Built with
             <br />
@@ -118,7 +119,8 @@ function VisionPage() {
 
           <motion.p
             initial="hidden" animate="visible" variants={fadeUp} custom={0.17}
-            className="text-white/44 text-base sm:text-xl leading-relaxed max-w-xl"
+            className="text-base sm:text-xl leading-relaxed max-w-xl"
+            style={{ color: 'var(--hero-muted)' }}
           >
             ARATEC is not a payments app. It is an argument — that financial access
             in Nigeria should be instant, reliable, and within reach of everyone.
@@ -127,7 +129,7 @@ function VisionPage() {
       </section>
 
       {/* ── Vision ───────────────────────────────────────────────────────────── */}
-      <section className="py-28 px-4 bg-[#050508]">
+      <section className="py-28 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-14 lg:gap-20 items-start">
 
@@ -140,9 +142,9 @@ function VisionPage() {
                 <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                   01 — Vision
                 </span>
-                <div className="flex-1 h-px bg-white/8" />
+                <div className="flex-1 h-px bg-[var(--border)]" />
               </div>
-              <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white/24 leading-loose">
+              <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-faint)] leading-loose">
                 Where we are going
               </p>
             </motion.div>
@@ -153,12 +155,12 @@ function VisionPage() {
               variants={fadeUp} custom={0.1}
             >
               <blockquote
-                className="font-heading font-black text-white leading-[0.95] tracking-tight"
+                className="font-heading font-black text-[var(--fg)] leading-[0.95] tracking-tight"
                 style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)' }}
               >
                 To become the infrastructure layer for everyday financial transactions
                 across{' '}
-                <span className="text-white/24">Africa</span>
+                <span className="text-[var(--fg-faint)]">Africa</span>
                 {' '}— starting with the{' '}
                 <span className="text-gold">8 services</span>
                 {' '}every Nigerian needs today.
@@ -169,11 +171,11 @@ function VisionPage() {
       </section>
 
       {/* ── Mission ──────────────────────────────────────────────────────────── */}
-      <section className="py-28 px-4 bg-navy relative overflow-hidden">
+      <section className="py-28 px-4 relative overflow-hidden" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         {/* Decorative large "M" */}
         <span
-          className="absolute right-0 top-1/2 -translate-y-1/2 font-heading font-black text-white select-none pointer-events-none leading-none"
-          style={{ fontSize: 'clamp(12rem, 32vw, 28rem)', opacity: 0.025, lineHeight: 1 }}
+          className="absolute right-0 top-1/2 -translate-y-1/2 font-heading font-black select-none pointer-events-none leading-none"
+          style={{ fontSize: 'clamp(12rem, 32vw, 28rem)', opacity: 0.04, lineHeight: 1, color: 'var(--accent-faint)' }}
           aria-hidden="true"
         >
           M
@@ -190,9 +192,9 @@ function VisionPage() {
                 <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                   02 — Mission
                 </span>
-                <div className="flex-1 h-px bg-white/15" />
+                <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
               </div>
-              <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white/24 leading-loose">
+              <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.2em] leading-loose" style={{ color: 'var(--accent-muted)' }}>
                 How we get there
               </p>
             </motion.div>
@@ -202,14 +204,14 @@ function VisionPage() {
               variants={fadeUp} custom={0.1}
             >
               <blockquote
-                className="font-heading font-black text-white leading-[0.95] tracking-tight"
-                style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)' }}
+                className="font-heading font-black leading-[0.95] tracking-tight"
+                style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)', color: 'var(--accent-fg)' }}
               >
                 To give every Nigerian{' '}
                 <span className="text-gold">instant, reliable, and secure</span>
                 {' '}access to the utility payments that power daily life —
                 with{' '}
-                <span className="text-white/25">zero friction</span>
+                <span style={{ color: 'var(--accent-muted)' }}>zero friction</span>
                 {' '}and absolute trust.
               </blockquote>
             </motion.div>
@@ -218,7 +220,7 @@ function VisionPage() {
       </section>
 
       {/* ── Values ───────────────────────────────────────────────────────────── */}
-      <section className="py-28 px-4 bg-[#050508]">
+      <section className="py-28 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
@@ -229,16 +231,16 @@ function VisionPage() {
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                 03 — Values
               </span>
-              <div className="flex-1 h-px bg-white/8" />
+              <div className="flex-1 h-px bg-[var(--border)]" />
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight">
               What We
               <br />
-              <span className="text-white/16">Stand For.</span>
+              <span className="text-[var(--fg-faint)]">Stand For.</span>
             </h2>
           </motion.div>
 
-          <div className="divide-y divide-white/[0.07]">
+          <div className="divide-y divide-[var(--border)]">
             {values.map(({ index, title, statement, body }, i) => (
               <motion.div
                 key={title}
@@ -250,14 +252,14 @@ function VisionPage() {
                 className="grid grid-cols-1 lg:grid-cols-[6rem_16rem_1fr] gap-5 lg:gap-10 py-10 group"
               >
                 {/* Index number */}
-                <span className="font-heading font-black leading-none text-white/6 tabular-nums select-none"
-                  style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
+                <span className="font-heading font-black leading-none text-[var(--fg-faint)] tabular-nums select-none"
+                  style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', opacity: 0.25 }}>
                   {index}
                 </span>
 
                 {/* Title + statement */}
                 <div>
-                  <h3 className="font-heading font-black text-2xl text-white mb-2 leading-tight">
+                  <h3 className="font-heading font-black text-2xl text-[var(--fg)] mb-2 leading-tight">
                     {title}
                   </h3>
                   <p className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.18em] text-gold/60 leading-relaxed">
@@ -266,7 +268,7 @@ function VisionPage() {
                 </div>
 
                 {/* Body */}
-                <p className="text-white/38 text-sm leading-relaxed max-w-lg pt-1">
+                <p className="text-[var(--fg-muted)] text-sm leading-relaxed max-w-lg pt-1">
                   {body}
                 </p>
               </motion.div>
@@ -276,21 +278,21 @@ function VisionPage() {
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-navy">
+      <section className="py-24 px-4" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         <div className="page-wrap">
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
             variants={fadeUp}
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 border-t border-white/10 pt-14"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 pt-14" style={{ borderTop: '1px solid var(--accent-border)' }}
           >
             <div>
               <p className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70 mb-4">
                 Ready to experience it?
               </p>
-              <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight">
+              <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight" style={{ color: 'var(--accent-fg)' }}>
                 One App.
                 <br />
-                <span className="text-white/18">Every Bill.</span>
+                <span style={{ color: 'var(--accent-faint)' }}>Every Bill.</span>
               </h2>
             </div>
             <Link

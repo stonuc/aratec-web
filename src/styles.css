@@ -11,6 +11,71 @@
   --color-gold: #C9A84C;
 }
 
+/* ── Colour tokens ───────────────────────────────────────────────────────── */
+
+:root,
+html.light {
+  --bg:                   #F5F5F6;
+  --bg-alt:               #EAEAEC;
+  --bg-card:              #ffffff;
+  --fg:                   #0a0a14;
+  --fg-muted:             rgba(10, 10, 20, 0.44);
+  --fg-faint:             rgba(10, 10, 20, 0.24);
+  --border:               rgba(10, 10, 20, 0.10);
+  --border-strong:        rgba(10, 10, 20, 0.18);
+  --nav-link-color:       rgba(10, 10, 20, 0.50);
+  --nav-link-hover:       rgba(10, 10, 20, 0.88);
+  --header-scrolled-bg:   rgba(245, 245, 246, 0.93);
+  --shadow-card:          0 2px 20px rgba(10, 10, 20, 0.08);
+  /* Hero sections */
+  --hero-bg:              #e8e8f0;
+  --hero-fg:              #0a0a14;
+  --hero-muted:           rgba(10, 10, 20, 0.44);
+  --hero-faint:           rgba(10, 10, 20, 0.18);
+  --hero-border:          rgba(10, 10, 20, 0.08);
+  --hero-glow:            rgba(13, 13, 107, 0.10);
+  --hero-dot:             rgba(13, 13, 107, 0.10);
+  /* Branded accent sections (navy) */
+  --accent-bg:            #eeeef4;
+  --accent-fg:            #0a0a14;
+  --accent-muted:         rgba(10, 10, 20, 0.44);
+  --accent-faint:         rgba(10, 10, 20, 0.14);
+  --accent-border:        rgba(10, 10, 20, 0.10);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg:                   #050508;
+  --bg-alt:               #0c0c12;
+  --bg-card:              #0f0f18;
+  --fg:                   #ffffff;
+  --fg-muted:             rgba(255, 255, 255, 0.44);
+  --fg-faint:             rgba(255, 255, 255, 0.24);
+  --border:               rgba(255, 255, 255, 0.08);
+  --border-strong:        rgba(255, 255, 255, 0.14);
+  --nav-link-color:       rgba(255, 255, 255, 0.48);
+  --nav-link-hover:       rgba(255, 255, 255, 0.88);
+  --header-scrolled-bg:   rgba(6, 6, 24, 0.93);
+  --shadow-card:          0 2px 20px rgba(0, 0, 0, 0.4);
+  /* Hero sections */
+  --hero-bg:              #060618;
+  --hero-fg:              #ffffff;
+  --hero-muted:           rgba(255, 255, 255, 0.44);
+  --hero-faint:           rgba(255, 255, 255, 0.18);
+  --hero-border:          rgba(255, 255, 255, 0.08);
+  --hero-glow:            rgba(13, 13, 107, 0.55);
+  --hero-dot:             rgba(255, 255, 255, 0.055);
+  /* Branded accent sections (navy) */
+  --accent-bg:            #0D0D6B;
+  --accent-fg:            #ffffff;
+  --accent-muted:         rgba(255, 255, 255, 0.40);
+  --accent-faint:         rgba(255, 255, 255, 0.05);
+  --accent-border:        rgba(255, 255, 255, 0.10);
+  color-scheme: dark;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+
 * {
   box-sizing: border-box;
 }
@@ -27,12 +92,13 @@ body,
 
 body {
   margin: 0;
-  color: #ffffff;
+  color: var(--fg);
   font-family: var(--font-sans);
-  background-color: #050508;
+  background-color: var(--bg);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 a {
@@ -66,7 +132,7 @@ a {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--nav-link-color);
   padding: 0.2rem 0;
   transition: color 200ms ease;
 }
@@ -85,7 +151,7 @@ a {
 }
 
 .nav-link:hover {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--nav-link-hover);
 }
 
 .nav-link:hover::after {

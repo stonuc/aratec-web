@@ -21,7 +21,7 @@ export default function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
-      className="bg-navy border-t border-white/8"
+      className="bg-[var(--bg-alt)] border-t border-[var(--border)]"
     >
       <div className="page-wrap py-12 sm:py-14">
 
@@ -37,7 +37,7 @@ export default function Footer() {
                 className="h-9 w-auto object-contain rounded-xl"
               />
             </Link>
-            <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.22em] text-white/30">
+            <p className="font-condensed text-[0.6rem] font-bold uppercase tracking-[0.22em] text-[var(--fg-faint)]">
               Pay Your Way With No Delay
             </p>
           </div>
@@ -49,7 +49,7 @@ export default function Footer() {
                 <Link
                   key={label}
                   to={href as '/'}
-                  className="font-condensed text-[0.67rem] font-semibold uppercase tracking-[0.14em] text-white/36 hover:text-white/75 transition-colors duration-150"
+                  className="font-condensed text-[0.67rem] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors duration-150"
                 >
                   {label}
                 </Link>
@@ -57,7 +57,7 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
-                  className="font-condensed text-[0.67rem] font-semibold uppercase tracking-[0.14em] text-white/36 hover:text-white/75 transition-colors duration-150"
+                  className="font-condensed text-[0.67rem] font-semibold uppercase tracking-[0.14em] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors duration-150"
                 >
                   {label}
                 </a>
@@ -67,8 +67,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar: copyright + legal */}
-        <div className="mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-condensed text-[0.58rem] font-medium uppercase tracking-[0.14em] text-white/24">
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-condensed text-[0.58rem] font-medium uppercase tracking-[0.14em] text-[var(--fg-faint)]">
             © {new Date().getFullYear()} ARATEC. All rights reserved.
           </p>
 
@@ -77,12 +77,12 @@ export default function Footer() {
               <Link
                 key={label}
                 to={href as '/terms'}
-                className="font-condensed text-[0.58rem] font-medium uppercase tracking-[0.14em] text-white/28 hover:text-white/60 transition-colors duration-150"
+                className="font-condensed text-[0.58rem] font-medium uppercase tracking-[0.14em] text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors duration-150"
               >
                 {label}
               </Link>
             ))}
-            <span className="text-white/12 text-[0.6rem]">·</span>
+            <span className="text-[var(--border-strong)] text-[0.6rem]">·</span>
             <p className="font-condensed text-[0.58rem] font-medium uppercase tracking-[0.14em] text-gold/38">
               Nigeria
             </p>

@@ -21,7 +21,7 @@ const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https
 
 function SplashLoader() {
   return (
-    <div className="fixed inset-0 z-[100] bg-[#050508] flex flex-col items-center justify-center gap-8">
+    <div className="fixed inset-0 z-[100] bg-[var(--bg)] flex flex-col items-center justify-center gap-8">
       <img
         src="/aratec%20logo2.png"
         alt="ARATEC"
@@ -36,7 +36,7 @@ function SplashLoader() {
           />
         ))}
       </div>
-      <span className="font-condensed text-[0.55rem] font-bold uppercase tracking-[0.26em] text-white/18">
+      <span className="font-condensed text-[0.55rem] font-bold uppercase tracking-[0.26em] text-[var(--fg-faint)]">
         Pay Your Way With No Delay
       </span>
     </div>
@@ -99,7 +99,7 @@ const cardIn = {
   },
 }
 
-// ── Phone mockup ─────────────────────────────────────────────────────────────
+// ── Phone mockup (always dark — it's a device) ──────────────────────────────
 
 function PhoneMockup() {
   const quickActions = ['Airtime', 'Data', 'Power', 'Cable']
@@ -219,23 +219,23 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
   const isIOS = platform === 'ios'
   return (
     <div className="relative select-none cursor-not-allowed">
-      <div className="flex items-center gap-3 border border-white/10 rounded-xl px-4 py-2.5 bg-white/[0.03] transition-colors duration-200">
+      <div className="flex items-center gap-3 border border-[var(--border-strong)] rounded-xl px-4 py-2.5 bg-[var(--bg-alt)] transition-colors duration-200">
         <div className="opacity-30 flex-shrink-0">
           {isIOS ? (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 text-[var(--fg)]">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-[var(--fg)]">
               <path d="M3.18 23.76c.3.17.64.24.99.2l12.6-7.27-2.61-2.61zm15.67-9.57L16.06 12.5l2.79-2.69-2.24-1.29L4 2.04c-.35-.04-.69.03-.99.2l12.37 12.37zM2.5 3.56C2.19 3.9 2 4.38 2 5v14c0 .62.19 1.1.5 1.44l.07.06L16.06 12.5v-.08L2.57 3.5z" />
             </svg>
           )}
         </div>
         <div>
-          <p className="font-condensed text-[0.44rem] uppercase tracking-[0.18em] text-white/28">
+          <p className="font-condensed text-[0.44rem] uppercase tracking-[0.18em] text-[var(--fg-faint)]">
             {isIOS ? 'Download on the' : 'Get it on'}
           </p>
-          <p className="font-heading font-bold text-[0.8rem] text-white/42 leading-tight">
+          <p className="font-heading font-bold text-[0.8rem] text-[var(--fg-muted)] leading-tight">
             {isIOS ? 'App Store' : 'Google Play'}
           </p>
         </div>
@@ -332,12 +332,12 @@ function ServiceMarquee() {
     'JAMB Cards',
   ]
   return (
-    <div className="overflow-hidden border-y border-white/8">
+    <div className="overflow-hidden border-y border-[var(--border)]">
       <div className="marquee-track flex" style={{ width: 'max-content' }}>
         {[...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/28 whitespace-nowrap"
+            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-faint)] whitespace-nowrap"
           >
             {item}
             <span className="text-gold opacity-50 text-[0.44rem]">◆</span>
@@ -383,7 +383,7 @@ function SectionLabel({ number, label }: { number: string; label: string }) {
       <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
         {number} — {label}
       </span>
-      <div className="flex-1 h-px bg-white/8" />
+      <div className="flex-1 h-px bg-[var(--border)]" />
     </div>
   )
 }
@@ -473,12 +473,12 @@ function LandingPage() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <main className="bg-[#050508] text-white overflow-x-hidden">
+    <main className="bg-[var(--bg)] text-[var(--fg)] overflow-x-hidden">
 
-      {/* ── Hero ─────────────────────────────────────────────────────────────── */}
       <section
         id="home"
-        className="relative min-h-screen flex flex-col overflow-hidden bg-[#060618]"
+        className="relative min-h-screen flex flex-col overflow-hidden"
+        style={{ backgroundColor: 'var(--hero-bg)', color: 'var(--hero-fg)' }}
       >
         <GeometricBackground />
 
@@ -490,8 +490,7 @@ function LandingPage() {
             left: '3%',
             width: '58%',
             height: '65%',
-            background:
-              'radial-gradient(ellipse, rgba(13,13,107,0.55) 0%, transparent 70%)',
+            background: `radial-gradient(ellipse, var(--hero-glow) 0%, transparent 70%)`,
             filter: 'blur(70px)',
           }}
         />
@@ -507,7 +506,8 @@ function LandingPage() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="inline-flex items-center gap-2.5 border border-gold/20 rounded-full px-4 py-1.5 mb-8"
+                  className="inline-flex items-center gap-2.5 border rounded-full px-4 py-1.5 mb-8"
+                  style={{ borderColor: 'rgba(201,168,76,0.3)' }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
                   <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.22em] text-gold/72">
@@ -521,10 +521,11 @@ function LandingPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.09 }}
                   className="font-heading font-black leading-[0.9] tracking-tight mb-7 text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]"
+                  style={{ color: 'var(--hero-fg)' }}
                 >
                   One App.
                   <br />
-                  <span className="text-white/16">Every</span>
+                  <span style={{ color: 'var(--hero-faint)' }}>Every</span>
                   {' '}
                   <span className="text-gold">Bill.</span>
                 </motion.h1>
@@ -534,7 +535,8 @@ function LandingPage() {
                   initial={{ opacity: 0, y: 22 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.19 }}
-                  className="text-white/44 text-base sm:text-lg leading-relaxed max-w-100 mb-10"
+                  className="text-base sm:text-lg leading-relaxed max-w-100 mb-10"
+                  style={{ color: 'var(--hero-muted)' }}
                 >
                   Airtime, data, electricity, cable TV, and exam cards —
                   all from a single tap. Built for Nigeria, launching soon.
@@ -581,14 +583,14 @@ function LandingPage() {
       </section>
 
       {/* ── Services ─────────────────────────────────────────────────────────── */}
-      <Section id="services" className="py-24 px-4 bg-[#050508]">
+      <Section id="services" className="py-24 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <motion.div variants={fadeUp}>
             <SectionLabel number="01" label="Services" />
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight mb-14">
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-14">
               Everything in
               <br />
-              <span className="text-white/16">One App.</span>
+              <span className="text-[var(--fg-faint)]">One App.</span>
             </h2>
           </motion.div>
 
@@ -596,17 +598,17 @@ function LandingPage() {
           <motion.div
             variants={stagger}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-            style={{ gap: '1px', background: 'rgba(255,255,255,0.07)' }}
+            style={{ gap: '1px', background: 'var(--border)' }}
           >
             {services.map(({ icon: Icon, title, desc }, i) => (
               <motion.div
                 key={title}
                 variants={cardIn}
-                whileHover={{ backgroundColor: '#0D0D6B' }}
-                className="group bg-[#050508] p-7 relative overflow-hidden cursor-default transition-colors duration-300"
+                whileHover={{ backgroundColor: '#0D0D6B', color: '#ffffff' }}
+                className="group bg-[var(--bg)] p-7 relative overflow-hidden cursor-default transition-colors duration-300"
               >
                 {/* Sequence number */}
-                <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-white/15 uppercase block mb-5">
+                <span className="font-condensed text-[0.52rem] font-bold tracking-[0.24em] text-[var(--fg-faint)] uppercase block mb-5">
                   {String(i + 1).padStart(2, '0')}
                 </span>
 
@@ -614,13 +616,13 @@ function LandingPage() {
                 <Icon
                   size={18}
                   strokeWidth={1.75}
-                  className="text-white/28 group-hover:text-gold mb-5 transition-colors duration-300"
+                  className="text-[var(--fg-muted)] group-hover:text-gold mb-5 transition-colors duration-300"
                 />
 
-                <h3 className="text-white/88 text-sm font-semibold mb-2 leading-snug">
+                <h3 className="text-[var(--fg)] text-sm font-semibold mb-2 leading-snug group-hover:text-white transition-colors duration-300">
                   {title}
                 </h3>
-                <p className="text-white/33 text-xs leading-relaxed">{desc}</p>
+                <p className="text-[var(--fg-muted)] text-xs leading-relaxed group-hover:text-white/50 transition-colors duration-300">{desc}</p>
 
                 {/* Gold reveal bar on hover */}
                 <div className="absolute bottom-0 left-0 right-0 h-px bg-gold origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out" />
@@ -630,33 +632,39 @@ function LandingPage() {
         </div>
       </Section>
 
-      {/* ── Why ARATEC ───────────────────────────────────────────────────────── */}
-      <Section id="why-aratec" className="py-24 px-4 bg-navy">
+      <Section id="why-aratec" className="py-24 px-4" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         <div className="page-wrap">
           <motion.div variants={fadeUp}>
-            <SectionLabel number="02" label="Why Aratec" />
-            <h2 className="font-heading font-black text-4xl sm:text-6xl text-white leading-[0.92] tracking-tight mb-14">
+            <div className="flex items-center gap-4 mb-5">
+              <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
+                02 — Why Aratec
+              </span>
+              <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-6xl leading-[0.92] tracking-tight mb-14" style={{ color: 'var(--accent-fg)' }}>
               Built for Nigeria,
               <br />
-              <span className="text-white/16">Trusted by Nigerians.</span>
+              <span style={{ color: 'var(--accent-faint)' }}>Trusted by Nigerians.</span>
             </h2>
           </motion.div>
 
           {/* Horizontal editorial bands */}
-          <div className="divide-y divide-white/10">
+          <div className="divide-y" style={{ borderColor: 'var(--accent-border)' }}>
             {valueProps.map(({ icon: Icon, title, text }, i) => (
               <motion.div
                 key={title}
                 variants={cardIn}
                 className="flex items-start sm:items-center gap-5 sm:gap-8 py-9"
+                style={{ borderColor: 'var(--accent-border)' }}
               >
                 {/* Large decorative number */}
                 <span
-                  className="font-heading font-black leading-none select-none flex-shrink-0 text-white/5 tabular-nums"
+                  className="font-heading font-black leading-none select-none flex-shrink-0 tabular-nums"
                   style={{
                     fontSize: 'clamp(3.2rem, 8vw, 5.5rem)',
                     width: '2.8ch',
                     textAlign: 'right',
+                    color: 'var(--accent-faint)'
                   }}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -668,10 +676,10 @@ function LandingPage() {
                     <div className="w-9 h-9 rounded-lg border border-gold/18 bg-gold/9 flex items-center justify-center flex-shrink-0">
                       <Icon size={15} className="text-gold" />
                     </div>
-                    <h3 className="font-heading font-bold text-base text-white">{title}</h3>
+                    <h3 className="font-heading font-bold text-base" style={{ color: 'var(--accent-fg)' }}>{title}</h3>
                   </div>
 
-                  <p className="text-white/40 text-sm leading-relaxed sm:max-w-sm">{text}</p>
+                  <p className="text-sm leading-relaxed sm:max-w-sm" style={{ color: 'var(--accent-muted)' }}>{text}</p>
                 </div>
               </motion.div>
             ))}
@@ -680,28 +688,28 @@ function LandingPage() {
       </Section>
 
       {/* ── Contact ──────────────────────────────────────────────────────────── */}
-      <Section id="contact" className="py-24 px-4 bg-[#050508]">
+      <Section id="contact" className="py-24 px-4 bg-[var(--bg)]">
         <div className="page-wrap">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 xl:gap-28">
 
             {/* Left: statement */}
             <motion.div variants={fadeUp} className="lg:max-w-72.5 shrink-0">
               <SectionLabel number="03" label="Stay in the Loop" />
-              <h2 className="font-heading font-black text-4xl sm:text-5xl text-white leading-[0.92] tracking-tight mb-5">
+              <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[0.92] tracking-tight mb-5">
                 Be First
                 <br />
-                <span className="text-white/16">To Know.</span>
+                <span className="text-[var(--fg-faint)]">To Know.</span>
               </h2>
-              <p className="text-white/40 text-sm leading-relaxed mb-10">
+              <p className="text-[var(--fg-muted)] text-sm leading-relaxed mb-10">
                 Drop us your details and we'll reach out the moment the app is ready — plus early access perks.
               </p>
 
               {/* Launch callout */}
               <div className="border-l border-gold/30 pl-5">
-                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/26 mb-2">
+                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[var(--fg-faint)] mb-2">
                   Launch Status
                 </p>
-                <p className="font-heading font-black leading-none text-white" style={{ fontSize: '2.2rem' }}>
+                <p className="font-heading font-black leading-none text-[var(--fg)]" style={{ fontSize: '2.2rem' }}>
                   Coming <span className="text-gold">Soon</span>
                 </p>
               </div>
@@ -718,7 +726,7 @@ function LandingPage() {
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="name"
-                    className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/26"
+                    className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[var(--fg-faint)]"
                   >
                     Full Name
                   </label>
@@ -729,14 +737,14 @@ function LandingPage() {
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Chidi Okafor"
-                    className="bg-transparent border-b border-white/10 py-2.5 text-white text-sm placeholder:text-white/16 focus:outline-none focus:border-gold transition-colors duration-200"
+                    className="bg-transparent border-b border-[var(--border)] py-2.5 text-[var(--fg)] text-sm placeholder:text-[var(--fg-faint)] focus:outline-none focus:border-gold transition-colors duration-200"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="email"
-                    className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/26"
+                    className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[var(--fg-faint)]"
                   >
                     Email Address
                   </label>
@@ -747,7 +755,7 @@ function LandingPage() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="chidi@example.com"
-                    className="bg-transparent border-b border-white/10 py-2.5 text-white text-sm placeholder:text-white/16 focus:outline-none focus:border-gold transition-colors duration-200"
+                    className="bg-transparent border-b border-[var(--border)] py-2.5 text-[var(--fg)] text-sm placeholder:text-[var(--fg-faint)] focus:outline-none focus:border-gold transition-colors duration-200"
                   />
                 </div>
               </div>
@@ -755,7 +763,7 @@ function LandingPage() {
               <div className="flex flex-col gap-2">
                 <label
                   htmlFor="message"
-                  className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-white/26"
+                  className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[var(--fg-faint)]"
                 >
                   Message
                 </label>
@@ -766,7 +774,7 @@ function LandingPage() {
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   placeholder="Tell us how we can help..."
-                  className="bg-transparent border-b border-white/10 py-2.5 text-white text-sm placeholder:text-white/16 resize-none focus:outline-none focus:border-gold transition-colors duration-200"
+                  className="bg-transparent border-b border-[var(--border)] py-2.5 text-[var(--fg)] text-sm placeholder:text-[var(--fg-faint)] resize-none focus:outline-none focus:border-gold transition-colors duration-200"
                 />
               </div>
 
