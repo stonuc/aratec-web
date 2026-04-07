@@ -337,7 +337,7 @@ function ServiceMarquee() {
         {[...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-faint)] whitespace-nowrap"
+            className="inline-flex items-center gap-6 px-7 py-3.5 font-condensed text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[var(--fg-accent)] whitespace-nowrap"
           >
             {item}
             <span className="text-gold opacity-50 text-[0.44rem]">◆</span>
@@ -520,14 +520,14 @@ function LandingPage() {
                   initial={{ opacity: 0, y: 36 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.09 }}
-                  className="font-heading font-black leading-[0.9] tracking-tight mb-7 text-[3rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]"
+                  className="font-heading font-black leading-[1.2] tracking-tight mb-7 text-[3rem] sm:text-[4.5rem] lg:text-[4.5rem]"
                   style={{ color: 'var(--hero-fg)' }}
                 >
-                  One App.
+                  Pay Your Way.
                   <br />
-                  <span style={{ color: 'var(--hero-faint)' }}>Every</span>
+                  <span style={{ color: 'var(--hero-faint)' }}>With No</span>
                   {' '}
-                  <span className="text-gold">Bill.</span>
+                  <span className="text-gold">Delay.</span>
                 </motion.h1>
 
                 {/* Subtext */}
@@ -590,7 +590,7 @@ function LandingPage() {
             <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[0.92] tracking-tight mb-14">
               Everything in
               <br />
-              <span className="text-[var(--fg-faint)]">One App.</span>
+              <span className="dark:text-[var(--fg-faint)]">One App.</span>
             </h2>
           </motion.div>
 
@@ -698,7 +698,7 @@ function LandingPage() {
               <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[0.92] tracking-tight mb-5">
                 Be First
                 <br />
-                <span className="text-[var(--fg-faint)]">To Know.</span>
+                <span className="dark:text-[var(--fg-faint)] text-[var(--accent-faint)]">To Know.</span>
               </h2>
               <p className="text-[var(--fg-muted)] text-sm leading-relaxed mb-10">
                 Drop us your details and we'll reach out the moment the app is ready — plus early access perks.
@@ -706,7 +706,7 @@ function LandingPage() {
 
               {/* Launch callout */}
               <div className="border-l border-gold/30 pl-5">
-                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] text-[var(--fg-faint)] mb-2">
+                <p className="font-condensed text-[0.58rem] font-bold uppercase tracking-[0.24em] dark:text-[var(--fg-faint)] text-[var(--accent-faint)] mb-2">
                   Launch Status
                 </p>
                 <p className="font-heading font-black leading-none text-[var(--fg)]" style={{ fontSize: '2.2rem' }}>

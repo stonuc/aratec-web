@@ -155,8 +155,8 @@ function VisionPage() {
               variants={fadeUp} custom={0.1}
             >
               <blockquote
-                className="font-heading font-black text-[var(--fg)] leading-[0.95] tracking-tight"
-                style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)' }}
+                className="font-heading font-black text-[var(--fg)] leading-[1.3] tracking-normal"
+                style={{ fontSize: 'clamp(1.9rem, 4.5vw, 2.4rem)' }}
               >
                 To become the infrastructure layer for everyday financial transactions
                 across{' '}
@@ -204,8 +204,8 @@ function VisionPage() {
               variants={fadeUp} custom={0.1}
             >
               <blockquote
-                className="font-heading font-black leading-[0.95] tracking-tight"
-                style={{ fontSize: 'clamp(1.9rem, 4.5vw, 3.4rem)', color: 'var(--accent-fg)' }}
+                className="font-heading font-black leading-[1.3] tracking-normal"
+                style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.4rem)', color: 'var(--accent-fg)' }}
               >
                 To give every Nigerian{' '}
                 <span className="text-gold">instant, reliable, and secure</span>
@@ -252,13 +252,13 @@ function VisionPage() {
                 className="grid grid-cols-1 lg:grid-cols-[6rem_16rem_1fr] gap-5 lg:gap-10 py-10 group"
               >
                 {/* Index number */}
-                <span className="font-heading font-black leading-none text-[var(--fg-faint)] tabular-nums select-none"
+                <span className="font-heading font-black leading-none text-[var(--fg-accent)] tabular-nums select-none"
                   style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', opacity: 0.25 }}>
                   {index}
                 </span>
 
                 {/* Title + statement */}
-                <div>
+                <div className='md:ml-12'>
                   <h3 className="font-heading font-black text-2xl text-[var(--fg)] mb-2 leading-tight">
                     {title}
                   </h3>
