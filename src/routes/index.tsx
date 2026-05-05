@@ -120,7 +120,7 @@ function PhoneMockup() {
         alt="ARATEC app dashboard preview"
         width={349}
         height={714}
-        className="relative block h-auto w-[218px] drop-shadow-[0_26px_50px_rgba(0,0,0,0.35)]"
+        className="relative block h-auto w-[170px] sm:w-[218px] drop-shadow-[0_26px_50px_rgba(0,0,0,0.35)]"
         loading="eager"
         decoding="async"
       />
@@ -481,12 +481,12 @@ function LandingPage() {
                 </motion.button> */}
               </div>
 
-              {/* Right: phone mockup (desktop only) */}
+              {/* Right: phone mockup */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.38 }}
-                className="hidden lg:flex justify-center shrink-0 mt-10 lg:mt-0"
+                className="flex justify-center shrink-0 mt-12 lg:mt-0"
               >
                 <PhoneMockup />
               </motion.div>
@@ -547,12 +547,75 @@ function LandingPage() {
         </div>
       </Section>
 
+      {/* ── How It Works ─────────────────────────────────────────────────────── */}
+      <Section id="how-it-works" className="py-24 px-4 bg-[var(--bg)]">
+        <div className="page-wrap">
+          <motion.div variants={fadeUp}>
+            <SectionLabel number="02" label="How It Works" />
+            <h2 className="font-heading font-black text-4xl sm:text-6xl text-[var(--fg)] leading-[1.3] tracking-tight mb-14">
+              Four Steps
+              <br />
+              <span style={{ color: 'var(--fg-faint)' }}>To Any Bill.</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0" style={{ gap: '1px', background: 'var(--border)' }}>
+            {[
+              {
+                step: '01',
+                title: 'Download the App',
+                desc: 'Get ARATEC from the App Store or Google Play — free, fast, and lightweight.',
+              },
+              {
+                step: '02',
+                title: 'Create Your Account',
+                desc: 'Sign up in under a minute with just your phone number and email.',
+              },
+              {
+                step: '03',
+                title: 'Fund Your Wallet',
+                desc: 'Top up via bank transfer, card, or USSD — your balance is ready instantly.',
+              },
+              {
+                step: '04',
+                title: 'Pay Any Bill',
+                desc: 'Airtime, data, electricity, TV, or exam cards — done in a single tap.',
+              },
+            ].map(({ step, title, desc }, i) => (
+              <motion.div
+                key={step}
+                variants={cardIn}
+                className="group bg-[var(--bg)] [@media(hover:hover)]:hover:bg-navy p-7 relative overflow-hidden cursor-default transition-colors duration-300"
+              >
+                {/* Step number */}
+                <span
+                  className="font-heading font-black leading-none select-none block mb-6 tabular-nums"
+                  style={{ fontSize: '3rem', color: 'var(--fg-faint)', opacity: 0.18 }}
+                >
+                  {step}
+                </span>
+
+                {/* Gold connector dot */}
+                <div className="w-2 h-2 rounded-full bg-gold mb-5" />
+
+                <h3 className="text-[var(--fg)] text-base font-semibold mb-2 leading-snug [@media(hover:hover)]:group-hover:text-white transition-colors duration-300">
+                  {title}
+                </h3>
+                <p className="text-[var(--fg-muted)] text-sm leading-relaxed [@media(hover:hover)]:group-hover:text-white/50 transition-colors duration-300">{desc}</p>
+
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gold origin-left scale-x-0 [@media(hover:hover)]:group-hover:scale-x-100 transition-transform duration-500 ease-out" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       <Section id="why-aratec" className="py-24 px-4" style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent-fg)' }}>
         <div className="page-wrap">
           <motion.div variants={fadeUp}>
             <div className="flex items-center gap-4 mb-5">
               <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
-                02 — Why Aratec
+                03 — Why Aratec
               </span>
               <div className="flex-1 h-px" style={{ background: 'var(--accent-border)' }} />
             </div>
@@ -609,7 +672,7 @@ function LandingPage() {
 
             {/* Left: statement */}
             <motion.div variants={fadeUp} className="lg:max-w-72.5 shrink-0">
-              <SectionLabel number="03" label="Stay in the Loop" />
+              <SectionLabel number="04" label="Stay in the Loop" />
               <h2 className="font-heading font-black text-4xl sm:text-5xl text-[var(--fg)] leading-[1.3] tracking-tight mb-5">
                 Be First
                 <br />
