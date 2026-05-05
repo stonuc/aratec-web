@@ -1,5 +1,6 @@
 import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
 import { AlertTriangle, ArrowRight, Home } from 'lucide-react'
+import CookieBanner from '../components/CookieBanner'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import appCss from '../styles.css?url'
@@ -265,6 +266,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Header />
         {children}
         <Footer />
+        <CookieBanner />
         <Scripts />
       </body>
     </html>

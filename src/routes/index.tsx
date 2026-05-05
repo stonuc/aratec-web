@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, useRef } from 'react'
+import { joinWaitlist } from '../lib/waitlist'
 import { motion, useInView } from 'framer-motion'
 import {
   Smartphone,
@@ -102,9 +103,6 @@ const cardIn = {
 // ── Phone mockup (always dark — it's a device) ──────────────────────────────
 
 function PhoneMockup() {
-  const quickActions = ['Airtime', 'Data', 'Power', 'Cable']
-  const recent = ['Airtime — MTN', 'DSTV Premium', 'Prepaid Meter']
-
   return (
     <div className="relative flex-shrink-0">
       {/* Ambient glow behind the phone */}
@@ -117,98 +115,15 @@ function PhoneMockup() {
         }}
       />
 
-      {/* Phone chassis */}
-      <div
-        className="relative border border-white/[0.06] bg-[#07071a]"
-        style={{ width: 218, height: 448, borderRadius: '2.6rem' }}
-      >
-        {/* Side buttons */}
-        <div className="absolute -right-[2px] top-20 w-[2px] h-10 rounded-r bg-white/[0.06]" />
-        <div className="absolute -left-[2px] top-16 w-[2px] h-6 rounded-l bg-white/[0.06]" />
-        <div className="absolute -left-[2px] top-28 w-[2px] h-6 rounded-l bg-white/[0.06]" />
-
-        {/* Screen */}
-        <div
-          className="absolute bg-navy overflow-hidden"
-          style={{ inset: '1px', borderRadius: '2.5rem' }}
-        >
-          {/* Dynamic island */}
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-[#050508] z-10" />
-
-          {/* App UI */}
-          <div className="absolute inset-0 flex flex-col pt-10">
-
-            {/* Header bar */}
-            <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/[0.06]">
-              <div>
-                <p className="font-condensed text-[0.38rem] uppercase tracking-[0.2em] text-white/28">ARATEC</p>
-                <p className="font-heading font-black text-[0.82rem] text-white leading-tight mt-0.5">Dashboard</p>
-              </div>
-              <div className="w-6 h-6 rounded-full bg-white/[0.06] border border-white/8" />
-            </div>
-
-            {/* Balance card */}
-            <div className="mx-4 mt-3.5 rounded-2xl bg-[#060628] border border-white/[0.07] p-3.5 mb-3">
-              <p className="font-condensed text-[0.36rem] uppercase tracking-[0.2em] text-white/30 mb-0.5">
-                Available Balance
-              </p>
-              <p className="font-heading font-black text-[1.4rem] text-white leading-none">₦ ——</p>
-              <div className="mt-2.5 flex items-center gap-2">
-                <div className="flex-1 h-px bg-white/[0.06]" />
-                <span className="font-condensed text-[0.3rem] uppercase tracking-[0.18em] text-white/20">
-                  Coming Soon
-                </span>
-                <div className="flex-1 h-px bg-white/[0.06]" />
-              </div>
-            </div>
-
-            {/* Quick action grid */}
-            <div className="px-4 grid grid-cols-4 gap-1.5 mb-3">
-              {quickActions.map((s, i) => (
-                <div key={s} className="bg-white/[0.04] rounded-xl p-2 text-center border border-white/[0.06]">
-                  <div
-                    className="w-4 h-4 rounded-lg mx-auto mb-1 border border-gold/18 bg-gold/8"
-                    style={{ opacity: 0.5 + i * 0.12 }}
-                  />
-                  <p className="font-condensed text-[0.28rem] uppercase tracking-wide text-white/30">{s}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Recent transactions */}
-            <div className="px-4 flex-1 overflow-hidden">
-              <p className="font-condensed text-[0.33rem] uppercase tracking-[0.2em] text-white/22 mb-2">
-                Recent
-              </p>
-              <div className="space-y-2">
-                {recent.map((t) => (
-                  <div key={t} className="flex items-center gap-2 pb-2 border-b border-white/[0.05]">
-                    <div className="w-5 h-5 rounded-lg bg-white/[0.04] border border-white/[0.07] flex-shrink-0" />
-                    <div className="flex-1">
-                      <div className="w-14 h-1.5 rounded bg-white/14 mb-1" />
-                      <div className="w-9 h-1 rounded bg-white/7" />
-                    </div>
-                    <div className="w-7 h-1.5 rounded bg-gold/18" />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom nav */}
-            <div className="mx-4 mb-3 flex items-center justify-around py-2.5 border-t border-white/[0.06]">
-              {[true, false, false, false].map((active, i) => (
-                <div
-                  key={i}
-                  className={`w-5 h-5 rounded-lg border ${active ? 'border-gold/30 bg-gold/12' : 'border-white/[0.07] bg-white/[0.03]'}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Home indicator */}
-        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-14 h-[3px] rounded-full bg-white/16" />
-      </div>
+      <img
+        src="/hero.png"
+        alt="ARATEC app dashboard preview"
+        width={349}
+        height={714}
+        className="relative block h-auto w-[218px] drop-shadow-[0_26px_50px_rgba(0,0,0,0.35)]"
+        loading="eager"
+        decoding="async"
+      />
     </div>
   )
 }
@@ -453,16 +368,21 @@ function LandingPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [formError, setFormError] = useState('')
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
-    setTimeout(() => {
-      setSubmitting(false)
+    setFormError('')
+    const result = await joinWaitlist({ data: form })
+    setSubmitting(false)
+    if (result.ok) {
       setSubmitted(true)
       setForm({ name: '', email: '', message: '' })
-      setTimeout(() => setSubmitted(false), 4000)
-    }, 1400)
+      setTimeout(() => setSubmitted(false), 5000)
+    } else {
+      setFormError(result.error)
+    }
   }
 
   const scrollTo = (id: string) =>
@@ -600,8 +520,7 @@ function LandingPage() {
               <motion.div
                 key={title}
                 variants={cardIn}
-                whileHover={{ backgroundColor: '#0D0D6B', color: '#ffffff' }}
-                className="group bg-[var(--bg)] p-7 relative overflow-hidden cursor-default transition-colors duration-300"
+                className="group bg-[var(--bg)] [@media(hover:hover)]:hover:bg-navy p-7 relative overflow-hidden cursor-default transition-colors duration-300"
               >
                 {/* Sequence number */}
                 <span className="font-condensed text-sm font-bold tracking-[0.24em] text-[var(--fg-faint)] uppercase block mb-5">
@@ -612,16 +531,16 @@ function LandingPage() {
                 <Icon
                   size={18}
                   strokeWidth={1.75}
-                  className="text-[var(--fg-muted)] group-hover:text-gold mb-5 transition-colors duration-300"
+                  className="text-[var(--fg-muted)] [@media(hover:hover)]:group-hover:text-gold mb-5 transition-colors duration-300"
                 />
 
-                <h3 className="text-[var(--fg)] text-base font-semibold mb-2 leading-snug group-hover:text-white transition-colors duration-300">
+                <h3 className="text-[var(--fg)] text-base font-semibold mb-2 leading-snug [@media(hover:hover)]:group-hover:text-white transition-colors duration-300">
                   {title}
                 </h3>
-                <p className="text-[var(--fg-muted)] text-sm leading-relaxed group-hover:text-white/50 transition-colors duration-300">{desc}</p>
+                <p className="text-[var(--fg-muted)] text-sm leading-relaxed [@media(hover:hover)]:group-hover:text-white/50 transition-colors duration-300">{desc}</p>
 
                 {/* Gold reveal bar on hover */}
-                <div className="absolute bottom-0 left-0 right-0 h-px bg-gold origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out" />
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gold origin-left scale-x-0 [@media(hover:hover)]:group-hover:scale-x-100 transition-transform duration-500 ease-out" />
               </motion.div>
             ))}
           </motion.div>
@@ -774,7 +693,7 @@ function LandingPage() {
                 />
               </div>
 
-              <div>
+              <div className="flex flex-col gap-3">
                 <motion.button
                   type="submit"
                   disabled={submitting || submitted}
@@ -792,7 +711,7 @@ function LandingPage() {
                   ].join(' ')}
                 >
                   {submitted ? (
-                    'Message Sent ✓'
+                    "You're on the list ✓"
                   ) : submitting ? (
                     <>
                       <motion.span
@@ -808,6 +727,11 @@ function LandingPage() {
                     </>
                   )}
                 </motion.button>
+                {formError && (
+                  <p className="font-condensed text-[0.62rem] uppercase tracking-[0.14em] text-red-500">
+                    {formError}
+                  </p>
+                )}
               </div>
             </motion.form>
 
