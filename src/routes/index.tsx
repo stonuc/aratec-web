@@ -158,6 +158,44 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
   )
 }
 
+function APKBadge() {
+  const handleDownload = () => {
+    const a = document.createElement('a')
+    a.href = '/downloads/aratecv1.apk'
+    a.download = 'aratec.apk'
+    a.click()
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={handleDownload}
+      whileHover={{ scale: 1.04, boxShadow: '0 0 28px rgba(201,168,76,0.22)' }}
+      whileTap={{ scale: 0.96 }}
+      className="relative inline-flex items-center gap-3 border border-gold/40 rounded-xl px-4 py-2.5 bg-gold/8 hover:bg-gold/14 transition-colors duration-200 cursor-pointer"
+    >
+      <div className="flex-shrink-0 text-gold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </div>
+      <div>
+        <p className="font-condensed text-xs uppercase tracking-[0.18em] text-gold/70">
+          Download
+        </p>
+        <p className="font-heading font-bold text-[0.8rem] text-gold leading-tight">
+          Android APK
+        </p>
+      </div>
+      <span className="absolute -top-2 -right-1.5 bg-emerald-500 text-white font-condensed font-black text-[10px] uppercase tracking-wider px-2 py-[3px] rounded-full leading-none">
+        Live
+      </span>
+    </motion.button>
+  )
+}
+
 // ── Geometric dot-grid background ────────────────────────────────────────────
 
 function GeometricBackground() {
@@ -467,6 +505,7 @@ function LandingPage() {
                 >
                   <AppBadge platform="ios" />
                   <AppBadge platform="android" />
+                  <APKBadge />
                 </motion.div>
 
                 {/* Notify CTA */}
