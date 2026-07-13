@@ -161,7 +161,7 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
 function APKBadge() {
   const handleDownload = () => {
     const a = document.createElement('a')
-    a.href = '/downloads/aratecv1.apk'
+    a.href = 'https://github.com/codewic/aratec-web/releases/download/v1.0.0-apk/aratecv1.apk'
     a.download = 'aratec.apk'
     a.click()
   }
