@@ -82,7 +82,7 @@ const fadeUp = {
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1], delay },
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const, delay },
   }),
 }
 
@@ -96,7 +96,7 @@ const cardIn = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
   },
 }
 
@@ -158,11 +158,15 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
   )
 }
 
+const APK_DOWNLOAD_URL =
+  'https://expo.dev/artifacts/eas/TM_JUtOQ-krzxZNpum8amYCuRzQCMnluk-SDGFaUZwo.apk'
+
 function APKBadge() {
   const handleDownload = () => {
     const a = document.createElement('a')
-    a.href = 'https://github.com/codewic/aratec-web/releases/download/v1.0.0-apk/aratecv1.apk'
+    a.href = APK_DOWNLOAD_URL
     a.download = 'aratec.apk'
+    a.rel = 'noopener noreferrer'
     a.click()
   }
 
@@ -303,10 +307,12 @@ function Section({
   id,
   children,
   className = '',
+  style,
 }: {
   id: string
   children: React.ReactNode
   className?: string
+  style?: React.CSSProperties
 }) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
@@ -318,6 +324,7 @@ function Section({
       animate={inView ? 'visible' : 'hidden'}
       variants={stagger}
       className={className}
+      style={style}
     >
       {children}
     </motion.section>
@@ -422,9 +429,6 @@ function LandingPage() {
       setFormError(result.error)
     }
   }
-
-  const scrollTo = (id: string) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
     <main className="bg-[var(--bg)] text-[var(--fg)] overflow-x-hidden">
@@ -620,7 +624,7 @@ function LandingPage() {
                 title: 'Pay Any Bill',
                 desc: 'Airtime, data, electricity, TV, or exam cards — done in a single tap.',
               },
-            ].map(({ step, title, desc }, i) => (
+            ].map(({ step, title, desc }) => (
               <motion.div
                 key={step}
                 variants={cardIn}
