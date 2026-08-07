@@ -159,7 +159,7 @@ function AppBadge({ platform }: { platform: 'ios' | 'android' }) {
 }
 
 const APK_DOWNLOAD_URL =
-  'https://expo.dev/artifacts/eas/TM_JUtOQ-krzxZNpum8amYCuRzQCMnluk-SDGFaUZwo.apk'
+  'https://expo.dev/artifacts/eas/B4p5b5Mjn5SS9Knv54H-w-2DjkIB_HF1r8Ho22JCaLI.apk'
 
 function APKBadge() {
   const handleDownload = () => {
