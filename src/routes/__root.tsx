@@ -180,6 +180,10 @@ export const Route = createRootRoute({
       { name: 'theme-color', content: '#0D0D6B' },
       { name: 'robots', content: 'index, follow' },
       { name: 'application-name', content: 'ARATEC' },
+      {
+        name: 'google-site-verification',
+        content: 'x_395V0WwaQC1vknigrBXcKCTPJCu-_zu4X8-Svw0zw',
+      },
       // Open Graph
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'ARATEC' },
