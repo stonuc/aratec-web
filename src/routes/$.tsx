@@ -44,7 +44,7 @@ function CatchAll() {
           </Link>
           <Link
             to="/about"
-            className="border border-[var(--border-strong)] text-[var(--fg-muted)] font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full hover:text-[var(--fg)] hover:bg-[var(--bg-alt)] transition-colors"
+            className="border border-(--border-strong) text-(--fg-muted) font-condensed font-semibold text-[0.7rem] uppercase tracking-[0.16em] px-8 py-3.5 rounded-full hover:text-[var(--fg)] hover:bg-[var(--bg-alt)] transition-colors"
           >
             About ARATEC
           </Link>

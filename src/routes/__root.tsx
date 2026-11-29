@@ -48,7 +48,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=d
 
 function NotFoundPage() {
   return (
-    <main className="bg-[var(--bg)] text-[var(--fg)] min-h-[82vh] flex items-center relative overflow-hidden">
+    <main className="bg-(--bg) text-(--fg) min-h-[82vh] flex items-center relative overflow-hidden">
       <span
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading font-black leading-none text-[var(--fg)] select-none pointer-events-none tabular-nums"
         style={{ fontSize: 'clamp(9rem, 30vw, 24rem)', opacity: 0.04 }}

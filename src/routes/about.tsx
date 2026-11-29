@@ -128,7 +128,7 @@ function AboutPage() {
       </section>
 
       {/* ── Story ─────────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-4 bg-[var(--bg)]">
+      <section className="py-24 px-4 bg-(--bg)">
         <div className="page-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
@@ -140,7 +140,7 @@ function AboutPage() {
                 <span className="font-condensed text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold/70">
                   01 — The Problem
                 </span>
-                <div className="flex-1 h-px bg-[var(--border)]" />
+                <div className="flex-1 h-px bg-(--border)" />
               </div>
               <h2 className="font-heading font-black text-3xl sm:text-5xl text-[var(--fg)] leading-[0.93] tracking-tight mb-6">
                 Too Many Apps,
