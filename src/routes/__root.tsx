@@ -87,7 +87,7 @@ function NotFoundPage() {
 
 // ── Error boundary ─────────────────────────────────────────────────────────────
 
-function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorPage({ error, reset }: { error: unknown; reset: () => void }) {
   return (
     <main className="bg-[var(--bg)] text-[var(--fg)] min-h-[82vh] flex items-center relative overflow-hidden">
       <span
@@ -116,7 +116,7 @@ function ErrorPage({ error, reset }: { error: Error; reset: () => void }) {
 
         {import.meta.env.DEV && (
           <pre className="text-red-400/60 text-xs font-mono mb-8 max-w-lg bg-red-500/5 border border-red-500/10 rounded-xl p-4 overflow-auto whitespace-pre-wrap">
-            {error.message}
+            {error instanceof Error ? error.message : String(error)}
           </pre>
         )}
 

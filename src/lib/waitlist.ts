@@ -11,7 +11,7 @@ export type WaitlistResult =
   | { ok: false; error: string }
 
 export const joinWaitlist = createServerFn({ method: 'POST' })
-  .inputValidator((data: WaitlistInput) => data)
+  .validator((data: WaitlistInput) => data)
   .handler(async ({ data }): Promise<WaitlistResult> => {
     const apiKey = process.env.BUTTONDOWN_API_KEY
     if (!apiKey) {
